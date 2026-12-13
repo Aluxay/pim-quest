@@ -524,6 +524,7 @@ body[data-scene=fogata_noche]{--bust-gif:url(fondos/retratos/r4.webp);--bust-png
 body[data-scene=mirador]{--bust-gif:url(fondos/retratos/r2.webp);--bust-png:url(fondos/retratos/r2.png)}
 body[data-scene=calle_comercial]{--bust-gif:url(fondos/retratos/r5.webp);--bust-png:url(fondos/retratos/r5.png)}
 body[data-scene=puerto_faro]{--bust-gif:url(fondos/retratos/r1.webp);--bust-png:url(fondos/retratos/r1.png)}
+body[data-scene=observatorio]{--bust-gif:url(fondos/retratos/r4.webp);--bust-png:url(fondos/retratos/r4.png)}
 
 /* escenarios dentro de las ventanas: imágenes propias, distintas del fondo de la página (cambian con el tema) */
 body[data-scene] #app .stage{background-size:cover!important;image-rendering:auto}
@@ -600,6 +601,35 @@ table.sala tr.me{background:var(--lav)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .gall{margin-top:8px}.gall>summary{cursor:pointer;font-weight:600;color:var(--pur2)}[data-theme=dark] .gall>summary{color:var(--yel)}.gall .gchips{margin-top:8px}
+
+/* sala.exe: marcador en vivo */
+.arc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:'VT';font-size:calc(22px*var(--fz));line-height:1;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--paper)}
+.live i{width:10px;height:10px;border-radius:50%;background:#9a93ad;border:1.5px solid var(--ink)}
+.live.live i{background:#3BD16F;box-shadow:0 0 0 3px rgba(59,209,111,.35);animation:blip 1.6s steps(2,end) infinite}
+.live.conn i{background:var(--yel)}.live.err i{background:var(--red)}
+@keyframes blip{50%{box-shadow:0 0 0 6px rgba(59,209,111,0)}}
+@media (prefers-reduced-motion:reduce){.live.live i{animation:none}}
+.arc-g{font-family:'VT';font-size:calc(22px*var(--fz))}.arc-g b{font-family:'PS2P';font-size:calc(12px*var(--fz));letter-spacing:.04em}
+.arc-join{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.arc-join .lbl{margin:0;display:flex;flex-direction:column;gap:4px}.arc-join input{width:200px}
+.arc-sort{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.board{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.brow{display:grid;grid-template-columns:44px minmax(110px,1fr) minmax(170px,1.2fr) auto;align-items:center;gap:6px 14px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+.brow.me{background:var(--lav)}
+.brow .rk{font-family:'PS2P';font-size:calc(16px*var(--fz));text-align:center;line-height:1;padding:8px 0;border-radius:6px;border:2px solid var(--ink);background:var(--empty);color:var(--ink)}
+.brow.p1 .rk{background:#FFD23F}.brow.p2 .rk{background:#D7DCE6}.brow.p3 .rk{background:#E0A46B}
+.brow .who{display:flex;flex-direction:column;min-width:0}.brow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brow .nm b{font-size:calc(17px*var(--fz))}
+.brow .seen{display:inline-flex;align-items:center;gap:5px;opacity:.8;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#9a93ad;display:inline-block;flex:none}.dot.on{background:#3BD16F}
+.brow .dom{display:flex;flex-direction:column;gap:5px;min-width:0}.brow .dl{display:flex;align-items:center;gap:8px}.brow .dl .meter{flex:1}
+.brow .dom .ustrip i{width:9px;height:12px}
+.meter{height:12px;border:2px solid var(--ink);border-radius:3px;background:var(--empty);overflow:hidden}.meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--gre) 0 8px,#2fae5b 8px 10px)}
+.brow .kvs{display:grid;grid-template-columns:repeat(5,auto);gap:0 12px}
+.brow .kv{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.brow .kv b{font-family:'VT';font-size:calc(24px*var(--fz))}.brow .kv small{opacity:.75}
+@media (max-width:1100px){.brow{grid-template-columns:40px 1fr minmax(150px,1fr)}.brow .kvs{grid-column:2/-1;justify-content:start}}
+@media (max-width:600px){.brow{grid-template-columns:40px 1fr}.brow .dom,.brow .kvs{grid-column:2/-1}.brow .kvs{grid-template-columns:repeat(3,auto)}}
+.note.bad{color:var(--red)}[data-theme=dark] .note.bad{color:#ff8a8a}
+@media (max-width:900px){.brow{grid-template-columns:40px 1fr auto;}.brow .dom{grid-column:2/-1}.brow .ustrip{grid-column:2/-1}.brow .kv{display:none}.brow .kv:nth-of-type(1),.brow .kv:nth-of-type(2){display:flex}}
 
 </style>
 </head>
@@ -704,7 +734,7 @@ function load() {
   catch (e) { return DEF(); }
 }
 let S = load();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } if (window.salaPush) window.salaPush(); }
 function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function record(q, ok) {
   const it = S.items[q.id] || (S.items[q.id] = { b: 0, ok: 0, no: 0, t: 0 });
@@ -1857,22 +1887,117 @@ function salaDec(txt) {
   }
   return out;
 }
+/* ---------- sala en vivo (Firebase Realtime Database, sesión anónima) ---------- */
+const FB_CFG = { apiKey: 'AIzaSyDH7b2bhgpD037HWrNUs2Rc8OUKKisrHxE', authDomain: 'pim-quest-sala.firebaseapp.com', databaseURL: 'https://pim-quest-sala-default-rtdb.firebaseio.com', projectId: 'pim-quest-sala', appId: '1:814056969760:web:abd2a7adae5c6c6a230e45' };
+const FB_V = '13.5.0';
+let FB = null, FBP = null, SALA_LIVE = {}, SALA_ST = 'off', SALA_ERR = '', SALA_T = null;
+const salaGrp = v => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').slice(0, 24);
+function salaClean(o) {
+  if (!o || typeof o !== 'object') return null;
+  const num = (x, lo, hi) => (typeof x === 'number' && isFinite(x)) ? Math.max(lo, Math.min(hi, x)) : null;
+  const u = Array.isArray(o.u) ? o.u : (o.u && typeof o.u === 'object' ? Object.values(o.u) : []);
+  return { n: String(o.n || '¿?').slice(0, 20), t: num(o.t, 0, 9e15) || 0, h: num(o.h, 0, 1e6) || 0, nt: num(o.nt, 0, 1e7) || 0, a: num(o.a, 0, 100), r: num(o.r, 0, 1e5) || 0, i: num(o.i, 0, 1e5) || 0, s: num(o.s, 1, 7), on: o.on === true,
+    u: UNITS.map((_, k) => num(u[k], 0, 100) || 0) };
+}
+function fbInit() {
+  if (FBP) return FBP;
+  const base = `https://www.gstatic.com/firebasejs/${FB_V}/`;
+  FBP = (async () => {
+    const [A, U, D] = await Promise.all(['firebase-app.js', 'firebase-auth.js', 'firebase-database.js'].map(f => import(base + f)));
+    const app = A.initializeApp(FB_CFG), auth = U.getAuth(app);
+    const cred = await U.signInAnonymously(auth);
+    FB = { db: D.getDatabase(app), uid: cred.user.uid, d: D, conn: false, me: null, off: null };
+    D.onValue(D.ref(FB.db, '.info/connected'), sn => {
+      FB.conn = !!sn.val();
+      if (FB.conn && FB.me) { D.onDisconnect(FB.me).update({ on: false }); salaWrite(); }
+      salaPaint();
+    });
+    return FB;
+  })();
+  FBP.catch(() => { FBP = null; });
+  return FBP;
+}
+function salaWrite() {
+  if (!FB || !FB.me || !S.prefs.salaOn) return Promise.resolve();
+  const c = myCard(); delete c.v;
+  return FB.d.set(FB.me, Object.assign(c, { t: FB.d.serverTimestamp(), on: true })).catch(e => { SALA_ERR = e.code || e.message; salaPaint(); });
+}
+function salaPush(now) {
+  if (!S.prefs.salaOn || !FB || !FB.me) return;
+  clearTimeout(SALA_T);
+  if (now) salaWrite(); else SALA_T = setTimeout(salaWrite, 8000);
+}
+window.salaPush = salaPush;
+async function salaJoin() {
+  const g = S.prefs.salaG;
+  SALA_ST = 'conn'; SALA_ERR = ''; salaPaint();
+  try {
+    const fb = await fbInit(), D = fb.d;
+    if (fb.off) { fb.off(); fb.off = null; }
+    if (fb.me && fb.g !== g) { D.onDisconnect(fb.me).cancel(); await D.remove(fb.me).catch(() => { }); }
+    fb.g = g; fb.me = D.ref(fb.db, `salas/${g}/${fb.uid}`);
+    await salaWrite();
+    D.onDisconnect(fb.me).update({ on: false });
+    fb.off = D.onValue(D.ref(fb.db, `salas/${g}`), sn => { SALA_LIVE = sn.val() || {}; SALA_ST = 'live'; salaPaint(); },
+      e => { SALA_ST = 'err'; SALA_ERR = e.code || e.message; salaPaint(); });
+  } catch (e) { SALA_ST = 'err'; SALA_ERR = (e && (e.code || e.message)) || 'sin conexión'; salaPaint(); }
+}
+async function salaLeave() {
+  S.prefs.salaOn = false; save();
+  clearTimeout(SALA_T);
+  if (FB && FB.me) { const D = FB.d, me = FB.me; FB.me = null; if (FB.off) { FB.off(); FB.off = null; } D.onDisconnect(me).cancel(); await D.remove(me).catch(() => { }); }
+  SALA_LIVE = {}; SALA_ST = 'off'; salaPaint();
+}
+function salaErrTxt() {
+  const e = String(SALA_ERR);
+  if (/fetch|import|network|unavailable|disconnected/i.test(e)) return 'No pude conectar con la sala en vivo: revisa tu internet. Si estás en la vista de Claude, abre <a href="https://aluxay.github.io/pim-quest/#panel" target="_blank" rel="noopener">aluxay.github.io/pim-quest</a>. Mientras tanto puedes usar los códigos de abajo.';
+  if (/permission/i.test(e)) return 'La sala rechazó los datos (permiso denegado). Revisa que el nombre de sala tenga de 3 a 24 letras, números o guiones.';
+  return `Problema con la sala: ${esc(e)}.`;
+}
+function salaPaint() { const w = $('#sala .wb'); if (w) w.innerHTML = salaHTML(); }
+const SALA_SORT = { dom: ['Dominio', c => c.dom], nt: ['Respuestas', c => c.nt], r: ['Racha', c => c.r], h: ['Hoy', c => c.hoy] };
 function salaHTML() {
-  const me = myCard(), sala = Object.values(S.prefs.sala || {}).sort((a, b) => (b.nt || 0) - (a.nt || 0));
+  const g = S.prefs.salaG || 'bme423', on = !!S.prefs.salaOn;
   const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 2 ? 'recién' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
   const ucls = v => v < 25 ? 'h1' : v < 50 ? 'h2' : v < 75 ? 'h3' : 'h4';
-  const row = (c, mine) => `<tr${mine ? ' class="me"' : ''}><th scope="row">${esc(c.n)}${mine ? ' <span class="muted">(tú)</span>' : ''}</th><td>${c.h}</td><td>${c.nt}</td><td>${c.a == null ? '—' : c.a + '%'}</td><td>${c.r}</td><td>${c.i}</td><td>${c.s == null ? '—' : fmt(c.s, 1)}</td>
-    <td><span class="ustrip" role="img" aria-label="Dominio por unidad: ${c.u.map((v, i) => `U${i + 1} ${v}%`).join(', ')}">${c.u.map((v, i) => `<i class="${ucls(v)}" title="U${i + 1}: ${v}%"></i>`).join('')}</span></td>
-    <td class="muted">${mine ? 'ahora' : ago(c.t)}</td><td>${mine ? '' : `<button type="button" class="btn sm w" data-salax="${esc(c.n.toLowerCase())}" aria-label="Quitar a ${esc(c.n)}">×</button>`}</td></tr>`;
-  return `<p>Para ver el avance de tus compañeros sin cuentas ni servidores: cada uno copia <b>su código</b> y lo pega en el chat del grupo; tú pegas aquí los de ellos. Puedes pegar varios códigos de una vez (el mensaje completo de WhatsApp sirve).</p>
-    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:end"><label class="lbl" style="margin:0">Tu apodo <input id="nick" class="glq" style="width:180px;margin-left:6px" maxlength="20" value="${esc(S.prefs.nick || '')}" placeholder="por ejemplo, Alexis"></label>
-      <button type="button" class="btn p" data-salacopy>Copiar mi código</button></div>
-    <label class="lbl" for="salain" style="margin-top:12px">Códigos de tus compañeros</label>
-    <textarea id="salain" rows="3" class="mono" spellcheck="false" placeholder="Pega aquí uno o varios códigos PIMQ1..."></textarea>
-    <div class="row" style="margin-top:8px"><button type="button" class="btn m" data-salaadd>Agregar al grupo</button><span id="salamsg" class="note" role="status"></span></div>
-    <div class="tablewrap" tabindex="0" role="region" aria-label="Progreso del grupo"><table class="sala"><thead><tr><th scope="col">Nombre</th><th scope="col">Hoy</th><th scope="col">Respuestas</th><th scope="col">Acierto</th><th scope="col">Racha</th><th scope="col">∞</th><th scope="col">Simulacro</th><th scope="col">U1 → U13</th><th scope="col">Actualizado</th><th scope="col"><span class="sr">Quitar</span></th></tr></thead>
-      <tbody>${row(me, true)}${sala.map(c => row(c, false)).join('')}</tbody></table></div>
-    <p class="note">Los códigos son una foto del progreso en ese momento: pídeles uno nuevo para actualizar. Sólo incluyen el apodo y los puntajes.</p>`;
+  const strip = u => `<span class="ustrip" role="img" aria-label="Dominio por unidad: ${u.map((v, i) => `U${i + 1} ${v}%`).join(', ')}">${u.map((v, i) => `<i class="${ucls(v)}" title="U${i + 1}: ${v}%"></i>`).join('')}</span>`;
+  const st = !on ? ['off', 'Fuera de la sala'] : SALA_ST === 'err' ? ['err', 'Sin conexión'] : SALA_ST === 'live' && FB && FB.conn ? ['live', 'En vivo'] : ['conn', 'Conectando…'];
+  const codes = (() => {
+    const sala = Object.values(S.prefs.sala || {}).sort((x, y) => (y.nt || 0) - (x.nt || 0));
+    return `<details class="gall"><summary>Sin internet: compartir con códigos</summary>
+      <p>Cada uno copia su código y lo pega en el chat del grupo; tú pegas aquí los de ellos (sirve el mensaje completo de WhatsApp).</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm p" data-salacopy>Copiar mi código</button></div>
+      <textarea id="salain" rows="2" class="mono" spellcheck="false" aria-label="Códigos de tus compañeros" placeholder="Pega aquí uno o varios códigos PIMQ1..." style="margin-top:8px"></textarea>
+      <div class="row" style="margin-top:6px"><button type="button" class="btn sm m" data-salaadd>Agregar códigos</button></div>
+      ${sala.length ? `<ul class="list">${sala.map(c => `<li><span class="q"><b>${esc(c.n)}</b> · ${c.nt} resp. · ${c.a == null ? '—' : c.a + '%'} · ${ago(c.t)}</span> <button type="button" class="btn sm w" data-salax="${esc(c.n.toLowerCase())}" aria-label="Quitar a ${esc(c.n)}">×</button></li>`).join('')}</ul>` : ''}</details>`;
+  })();
+  const head = `<div class="arc-top"><span class="live ${st[0]}" role="status"><i aria-hidden="true"></i>${st[1]}${on && st[0] === 'live' ? ` · ${Object.values(SALA_LIVE).filter(x => x && x.on === true).length} ${plural(Object.values(SALA_LIVE).filter(x => x && x.on === true).length, 'conectado', 'conectados')}` : ''}</span>${on ? `<span class="arc-g">sala <b>${esc(g)}</b></span>` : ''}</div>`;
+  if (!on) return `${head}
+    <form class="arc-join" data-salajoin>
+      <label class="lbl">Tu apodo <input id="nick" class="glq" maxlength="20" required value="${esc(S.prefs.nick || '')}" placeholder="por ejemplo, Alexis" autocomplete="nickname"></label>
+      <label class="lbl">Nombre de la sala <input id="salag" class="glq" maxlength="24" required value="${esc(g)}" minlength="3" title="De 3 a 24 letras, números o guiones"></label>
+      <button type="submit" class="btn p">Entrar a la sala</button>
+    </form>
+    <p class="note">Tus compañeros entran con el mismo nombre de sala y aparecen aquí solos, en vivo. Se comparte sólo tu apodo y tus puntajes; puedes salir y borrarlos cuando quieras.</p>
+    ${SALA_ERR ? `<p class="note bad">${salaErrTxt()}</p>` : ''}${codes}`;
+  const sortK = SALA_SORT[S.prefs.salaSort] ? S.prefs.salaSort : 'dom';
+  const td = new Date().toDateString();
+  let list = Object.entries(SALA_LIVE).map(([k, v]) => { const c = salaClean(v); if (!c) return null; c.mine = FB && k === FB.uid; c.dom = Math.round(c.u.reduce((x, y) => x + y, 0) / c.u.length); c.hoy = new Date(c.t).toDateString() === td ? c.h : 0; return c; }).filter(Boolean);
+  if (!list.some(c => c.mine)) { const c = salaClean(myCard()); c.mine = true; c.on = true; c.dom = Math.round(c.u.reduce((x, y) => x + y, 0) / c.u.length); c.hoy = c.h; list.push(c); }
+  const f = SALA_SORT[sortK][1]; list.sort((x, y) => f(y) - f(x) || y.nt - x.nt);
+  const rows = list.map((c, k) => `<li class="brow${c.mine ? ' me' : ''}${k < 3 ? ' p' + (k + 1) : ''}">
+      <span class="rk" aria-label="Puesto ${k + 1}">${k + 1}</span>
+      <span class="who"><span class="nm"><b>${esc(c.n)}</b>${c.mine ? ' <small>(tú)</small>' : ''}</span><small class="seen"><i class="dot${c.on ? ' on' : ''}" aria-hidden="true"></i>${c.on ? 'estudiando ahora' : ago(c.t)}</small></span>
+      <span class="dom"><span class="dl"><span class="meter" aria-hidden="true"><i style="width:${c.dom}%"></i></span><b>${c.dom}%</b></span>${strip(c.u)}</span>
+      <span class="kvs"><span class="kv"><b>${c.nt}</b><small>resp.</small></span><span class="kv"><b>${c.a == null ? '—' : c.a + '%'}</b><small>acierto</small></span><span class="kv"><b>${c.r}</b><small>racha</small></span><span class="kv"><b>${c.hoy}</b><small>hoy</small></span><span class="kv"><b>${c.s == null ? '—' : fmt(c.s, 1)}</b><small>simul.</small></span></span>
+    </li>`).join('');
+  return `${head}
+    <div class="arc-sort" role="group" aria-label="Ordenar el marcador por">${Object.entries(SALA_SORT).map(([k, [lb]]) => `<button type="button" class="chip${k === sortK ? ' on' : ''}" aria-pressed="${k === sortK}" data-salasort="${k}">${lb}</button>`).join('')}</div>
+    <ol class="board" aria-label="Marcador de la sala ${esc(g)}">${rows}</ol>
+    ${list.length < 2 ? `<p class="note">Por ahora estás solo. Pasa a tus compañeros el enlace <b>aluxay.github.io/pim-quest</b> y el nombre de sala <b>${esc(g)}</b>.</p>` : ''}
+    ${SALA_ERR ? `<p class="note bad">${salaErrTxt()}</p>` : ''}
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn sm t" data-salasync>Enviar mi avance ahora</button><button type="button" class="btn sm w" data-salaleave>Salir y borrar mis datos</button><span id="salamsg" class="note" role="status"></span></div>
+    <p class="note">Tu avance se envía solo mientras estudias. El punto verde indica quién tiene PIM Quest abierto.</p>${codes}`;
 }
 function vPanel() {
   const top = focusTop(3);
@@ -1893,23 +2018,34 @@ function vPanel() {
     ${win('historial.hist', 'g', `<h3 style="margin-top:0">Simulacros</h3>${sims.length ? `<div class="bars">${sims.map(s => `<div title="${new Date(s.d).toLocaleString('es-CL')} · ${s.min} min · ${s.pct}%"><span>${fmt(s.nota, 1)}</span><i class="${s.nota >= 4 ? 'pass' : ''}" style="height:${Math.max(6, (s.nota - 1) / 6 * 100)}%"></i></div>`).join('')}</div><p class="note">Últimos ${sims.length}: nota de 1 a 7 (verde = sobre 4,0).</p>` : '<p>Sin simulacros todavía.</p>'}
       <h3>Interrogaciones</h3>${S.oral.length ? `<ul class="list">${S.oral.slice(-5).reverse().map(o => `<li><span class="st ${o.pct >= 60 ? 'ok' : 'no'}">${o.pct}%</span><span class="q">${new Date(o.d).toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' })} · nota ${fmt(nota(o.pct), 1)} · U${o.items.map(i => i.u).join(', U')}</span></li>`).join('')}</ul>` : '<p>Sin rondas todavía.</p>'}`, 's6')}
     ${win('calidad_del_banco.txt', 'p', `<p>${rep.total} preguntas fijas (${rep.por_categoria.con} concepto · ${rep.por_categoria.cal} cálculo · ${rep.por_categoria.cod} código) + ${GENS.length} generadores de cálculo con números nuevos.</p><p><b>Control de sesgo por largo:</b> la alternativa correcta es la más larga en el ${fmt(rep.mc_correcta_mas_larga_pct, 1)}% de las preguntas (el azar con 4 opciones da 25%); largo medio de la correcta / distractores = ${fmt(rep.mc_largo_correcta_vs_media_distractores, 2)}. Verdaderas en V/F: ${fmt(rep.vf_verdaderas_pct, 1)}%.</p><p class="note">Fuentes: láminas, guías, pauta de la Prueba 1 y enunciados de los labs en <a href="${BASE}" target="_blank" rel="noopener">aavelozb.github.io/bme423</a>.</p>`, 's6')}
-    ${win('sala.exe — tu grupo de estudio', 'm', salaHTML(), 's7', 'wb', 'sala')}
+    ${win('sala.exe — marcador en vivo', 'm', salaHTML(), 's7', 'wb', 'sala')}
     ${win('respaldo.json', 'y', `<p>Tu progreso se guarda en este navegador. Para pasarlo a otro dispositivo, copia el texto y pégalo allá en “Importar”.</p><textarea id="bk" rows="4" class="mono" aria-label="Respaldo del progreso" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button type="button" class="btn sm t" data-exp>${spr('floppy', 2)} Copiar respaldo</button><button type="button" class="btn sm w" data-imp>Importar lo pegado</button><button type="button" class="btn sm r" data-reset>Borrar progreso</button><span class="note" id="bkmsg"></span></div>`, 's6')}
   </div>`;
   const bk = $('#bk'); bk.value = JSON.stringify(S);
+  APP.onsubmit = e => {
+    const fm = e.target.closest('[data-salajoin]'); if (!fm) return; e.preventDefault();
+    const nk = $('#nick').value.trim().slice(0, 20), g = salaGrp($('#salag').value);
+    if (!nk) { $('#nick').focus(); return; }
+    if (g.length < 3) { $('#salag').setCustomValidity('Usa de 3 a 24 letras, números o guiones.'); $('#salag').reportValidity(); $('#salag').setCustomValidity(''); return; }
+    S.prefs.nick = nk; S.prefs.salaG = g; S.prefs.salaOn = true; save(); salaJoin();
+  };
+  if (S.prefs.salaOn && (!FB || !FB.me || FB.g !== S.prefs.salaG)) salaJoin(); else salaPush(true);
   let armed = false;
   APP.onclick = e => {
     const t = e.target.closest('button'); if (!t) return;
     const msg = $('#bkmsg');
     if (t.dataset.train) trainUnit(+t.dataset.train);
     else if ('exp' in t.dataset) { bk.value = JSON.stringify(S); copyText(bk.value, t).then(ok => { if (!ok) bk.select(); }); }
-    else if ('salacopy' in t.dataset) { const nk = $('#nick').value.trim(); if (nk) { S.prefs.nick = nk; save(); }
-      const code = salaEnc(myCard()); copyText(`Mi progreso en PIM Quest (pégalo en Panel → sala.exe): ${code}`, t).then(ok => { $('#salamsg').textContent = ok ? 'Código copiado: pégalo en el chat del grupo.' : code; }); }
+    else if ('salacopy' in t.dataset) {
+      const code = salaEnc(myCard()); copyText(`Mi progreso en PIM Quest (pégalo en Panel → sala.exe): ${code}`, t).then(ok => { t.textContent = ok ? 'Código copiado' : 'No se pudo copiar'; }); }
     else if ('salaadd' in t.dataset) { const got = salaDec($('#salain').value); S.prefs.sala = S.prefs.sala || {};
       const myn = (S.prefs.nick || 'Yo').toLowerCase(); let k = 0;
       for (const c of got) { const key = c.n.toLowerCase(); if (key === myn) continue; const old = S.prefs.sala[key]; if (!old || old.t <= c.t) { S.prefs.sala[key] = c; k++; } }
-      save(); vPanel(); const m = $('#salamsg'); if (m) m.textContent = got.length ? `${k} ${plural(k, 'código agregado', 'códigos agregados')}.` : 'No encontré códigos PIMQ1 en ese texto.'; $('#sala') && $('#sala').scrollIntoView({ block: 'nearest' }); }
-    else if (t.dataset.salax) { delete (S.prefs.sala || {})[t.dataset.salax]; save(); vPanel(); }
+      save(); salaPaint(); const d = $('#sala details.gall'); if (d) d.open = true; }
+    else if (t.dataset.salax) { delete (S.prefs.sala || {})[t.dataset.salax]; save(); salaPaint(); const d = $('#sala details.gall'); if (d) d.open = true; }
+    else if (t.dataset.salasort) { S.prefs.salaSort = t.dataset.salasort; save(); salaPaint(); }
+    else if ('salasync' in t.dataset) { salaWrite().then(() => { const m = $('#salamsg'); if (m) m.textContent = 'Avance enviado.'; }); }
+    else if ('salaleave' in t.dataset) { salaLeave(); }
     else if ('imp' in t.dataset) {
       try { const j = JSON.parse(bk.value); if (!j || typeof j !== 'object' || !j.items) throw 0; S = Object.assign(DEF(), j); save(); vPanel(); $('#bkmsg').textContent = 'Progreso importado.'; }
       catch (err) { msg.textContent = 'Ese texto no es un respaldo válido.'; }
@@ -1924,7 +2060,7 @@ function vPanel() {
 /* ================= fondo animado ================= */
 const SC = { W: 384, H: 216 };
 // fondo de la página por sección: [tema claro (día), tema oscuro (noche)]
-const ROUTE_BG = { inicio: ['lago', 'ramen_noche'], estudio: ['ventana_atardecer', 'jardin_noche'], entrenar: ['otono_calle', 'calle_noche'], interrogacion: ['torii_lago', 'callejon'], simulacro: ['puerto_faro', 'fogata_noche'], infinito: ['calle_comercial', 'azotea'], panel: ['mirador', 'neon'] };
+const ROUTE_BG = { inicio: ['lago', 'ramen_noche'], estudio: ['ventana_atardecer', 'jardin_noche'], entrenar: ['otono_calle', 'calle_noche'], interrogacion: ['torii_lago', 'callejon'], simulacro: ['puerto_faro', 'fogata_noche'], infinito: ['calle_comercial', 'azotea'], panel: ['mirador', 'observatorio'] };
 // escenario dentro de las ventanas (Iris): siempre distinto del fondo de la página
 const ROUTE_STAGE = { inicio: ['tienda_dia', 'callejon'], estudio: ['lago', 'ramen_noche'], entrenar: ['ruinas', 'ramen_noche'], interrogacion: ['tienda_dia', 'calle_noche'], simulacro: ['ruinas', 'callejon'], infinito: ['lago', 'calle_noche'], panel: ['girasoles', 'callejon'] };
 const isDark = () => document.documentElement.dataset.theme === 'dark';
@@ -1933,7 +2069,7 @@ function stageName(route) { return (ROUTE_STAGE[route] || ROUTE_STAGE.inicio)[is
 // fondos de página: todos fijos (sin movimiento). fondos/gif/<nombre>.webp; px = pixel art de baja resolución (.png)
 const GIFS = { lago: { still: 1 }, ramen_noche: { still: 1 }, callejon: { still: 1 }, calle_noche: { still: 1 }, tienda_dia: { still: 1 }, ruinas: { still: 1 }, azotea: { still: 1 },
   otono_calle: { still: 1 }, jardin_noche: { still: 1 }, torii_lago: { still: 1 }, ventana_atardecer: { still: 1 }, fogata_noche: { still: 1 }, mirador: { still: 1 }, calle_comercial: { still: 1 }, puerto_faro: { still: 1 },
-  neon: { still: 1, px: 1 } };
+  observatorio: { still: 1 }, neon: { still: 1, px: 1 } };
 // capas: [imagen, cuadros, segundos] · 'drift' = se desplaza en bucle · glows: [x, y, radio, color]
 const SCN = {
   ventana: { L: [['ventana_cielo'], ['ventana_reflejo', 3, 1.1], ['ventana_rama', 2, 2.6], ['ventana_marco']], tint: 1,
@@ -2050,6 +2186,8 @@ applyTheme(S.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: d
 $('#logo').innerHTML = spr('voxi', 2) + '<span>PIM<b>·</b>QUEST</span>';
 tickClock();
 route();
+if (S.prefs.salaOn) setTimeout(salaJoin, 1500);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S.prefs.salaOn && FB && FB.me) { clearTimeout(SALA_T); salaWrite(); } });
 motionToast();
 
 }
