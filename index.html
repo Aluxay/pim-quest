@@ -606,10 +606,10 @@ table.sala tr.me{background:var(--lav)}
 .arc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .live{display:inline-flex;align-items:center;gap:8px;font-family:'VT';font-size:calc(22px*var(--fz));line-height:1;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--paper)}
 .live i{width:10px;height:10px;border-radius:50%;background:#9a93ad;border:1.5px solid var(--ink)}
-.live.live i{background:#3BD16F;box-shadow:0 0 0 3px rgba(59,209,111,.35);animation:blip 1.6s steps(2,end) infinite}
-.live.conn i{background:var(--yel)}.live.err i{background:var(--red)}
+.live.s-live i{background:#3BD16F;box-shadow:0 0 0 3px rgba(59,209,111,.35);animation:blip 1.6s steps(2,end) infinite}
+.live.s-conn i{background:var(--yel)}.live.s-err i{background:var(--red)}
 @keyframes blip{50%{box-shadow:0 0 0 6px rgba(59,209,111,0)}}
-@media (prefers-reduced-motion:reduce){.live.live i{animation:none}}
+@media (prefers-reduced-motion:reduce){.live.s-live i{animation:none}}
 .arc-g{font-family:'VT';font-size:calc(22px*var(--fz))}.arc-g b{font-family:'PS2P';font-size:calc(12px*var(--fz));letter-spacing:.04em}
 .arc-join{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.arc-join .lbl{margin:0;display:flex;flex-direction:column;gap:4px}.arc-join input{width:200px}
 .arc-sort{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
@@ -1971,7 +1971,7 @@ function salaHTML() {
       <div class="row" style="margin-top:6px"><button type="button" class="btn sm m" data-salaadd>Agregar códigos</button></div>
       ${sala.length ? `<ul class="list">${sala.map(c => `<li><span class="q"><b>${esc(c.n)}</b> · ${c.nt} resp. · ${c.a == null ? '—' : c.a + '%'} · ${ago(c.t)}</span> <button type="button" class="btn sm w" data-salax="${esc(c.n.toLowerCase())}" aria-label="Quitar a ${esc(c.n)}">×</button></li>`).join('')}</ul>` : ''}</details>`;
   })();
-  const head = `<div class="arc-top"><span class="live ${st[0]}" role="status"><i aria-hidden="true"></i>${st[1]}${on && st[0] === 'live' ? ` · ${Object.values(SALA_LIVE).filter(x => x && x.on === true).length} ${plural(Object.values(SALA_LIVE).filter(x => x && x.on === true).length, 'conectado', 'conectados')}` : ''}</span>${on ? `<span class="arc-g">sala <b>${esc(g)}</b></span>` : ''}</div>`;
+  const head = `<div class="arc-top"><span class="live s-${st[0]}" role="status"><i aria-hidden="true"></i>${st[1]}${on && st[0] === 'live' ? ` · ${Object.values(SALA_LIVE).filter(x => x && x.on === true).length} ${plural(Object.values(SALA_LIVE).filter(x => x && x.on === true).length, 'conectado', 'conectados')}` : ''}</span>${on ? `<span class="arc-g">sala <b>${esc(g)}</b></span>` : ''}</div>`;
   if (!on) return `${head}
     <form class="arc-join" data-salajoin>
       <label class="lbl">Tu apodo <input id="nick" class="glq" maxlength="20" required value="${esc(S.prefs.nick || '')}" placeholder="por ejemplo, Alexis" autocomplete="nickname"></label>
