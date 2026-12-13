@@ -631,6 +631,52 @@ table.sala tr.me{background:var(--lav)}
 .note.bad{color:var(--red)}[data-theme=dark] .note.bad{color:#ff8a8a}
 @media (max-width:900px){.brow{grid-template-columns:40px 1fr auto;}.brow .dom{grid-column:2/-1}.brow .ustrip{grid-column:2/-1}.brow .kv{display:none}.brow .kv:nth-of-type(1),.brow .kv:nth-of-type(2){display:flex}}
 
+/* compañeros.exe: presencia en vivo y ficha de jugador */
+.pres .arc-join{margin:4px 0 6px}
+.presme{margin:6px 0}
+.salacfg{margin-top:6px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pchip{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--text);box-shadow:3px 3px 0 var(--ink);cursor:pointer;font:inherit;text-align:left;min-width:0;max-width:280px}
+.pchip:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.pchip:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.pchip.me{background:var(--lav)}
+.pchip:not(.on){opacity:.78}
+.pchip .pn{display:flex;flex-direction:column;min-width:0}
+.pchip .pn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(15px*var(--fz))}
+.pchip .pn small{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.pchip .pdom{font-family:'VT';font-size:calc(22px*var(--fz));margin-left:4px}
+.pav{--h:260;display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border:2px solid var(--ink);border-radius:6px;background:hsl(var(--h) 75% 62%);color:#1B1035;font-family:'PS2P';font-size:14px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+.pav.big{width:64px;height:64px;font-size:26px}
+dialog.ficha{padding:0;max-width:min(720px,94vw);width:100%;border:3px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--text);box-shadow:8px 8px 0 var(--ink)}
+dialog.ficha::backdrop{background:rgba(20,10,50,.55)}
+dialog.ficha .bar{display:flex;align-items:center;justify-content:space-between}
+dialog.ficha .fx{background:var(--paper);color:var(--text);border:2px solid var(--ink);border-radius:4px;width:30px;height:30px;font:700 18px/1 'Plex',sans-serif;cursor:pointer}
+dialog.ficha .wb{max-height:78vh;overflow:auto}
+.fhead{display:flex;gap:14px;align-items:center}
+.fhead h2{margin:0;font-size:calc(22px*var(--fz))}
+.fhead .note{margin:4px 0 0;display:flex;align-items:center;gap:6px}
+dialog.ficha .bigscore.fst{grid-template-columns:repeat(4,1fr);margin:14px 0}
+.bigscore.fst b{font-size:calc(26px*var(--fz))}
+.fhint{display:flex;gap:8px;align-items:flex-start;background:var(--lav);border:2px solid var(--ink);border-radius:8px;padding:8px 10px;margin:8px 0}
+.funits{display:flex;flex-direction:column;gap:5px}
+.fur{display:grid;grid-template-columns:minmax(150px,1.2fr) 1fr 46px;gap:10px;align-items:center}
+.fur .fun{font-size:calc(14px*var(--fz));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.fbar{position:relative;height:16px;border:2px solid var(--ink);border-radius:3px;background:var(--empty);overflow:hidden}
+.fbar .them{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,var(--gre) 0 8px,#2fae5b 8px 10px)}
+.fbar .mine{position:absolute;left:0;bottom:0;height:4px;background:var(--mag)}
+.fur b{font-family:'VT';font-size:calc(22px*var(--fz));text-align:right}
+@media (max-width:600px){.bigscore.fst{grid-template-columns:repeat(2,1fr)}.fur{grid-template-columns:1fr 46px}.fur .fbar{grid-column:1/-1;grid-row:2}}
+.brow[data-ficha]{cursor:pointer}
+.brow[data-ficha]:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.onlbtn{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--text);text-decoration:none;font-family:'VT';font-size:20px;line-height:1}
+.onlbtn i{width:9px;height:9px;border-radius:50%;background:#3BD16F;border:1.5px solid var(--ink)}
+.onlbtn[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* omitir */
+.offer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--lav);border:2px solid var(--ink);border-radius:8px;padding:8px 12px;margin:0 0 10px}
+.offer[hidden]{display:none}
+#skip[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -640,6 +686,7 @@ table.sala tr.me{background:var(--lav)}
   <nav class="nav" aria-label="Modos">
     <a href="#inicio">Inicio</a><a href="#estudio">Estudio</a><a href="#entrenar">Entrenar</a><a href="#interrogacion">Interrogación</a><a href="#simulacro">Simulacro</a><a href="#infinito">Infinito</a><a href="#panel">Panel</a>
   </nav>
+  <a class="onlbtn" id="onlbtn" href="#panel" hidden><i aria-hidden="true"></i><span>0</span><b class="sr">compañeros conectados</b></a>
   <span class="clock" id="clock"></span>
   <button type="button" class="iconbtn fsbtn" id="fsbtn" aria-label="Tamaño de letra"><span aria-hidden="true">Aa</span></button>
   <button type="button" class="iconbtn" id="sndbtn" aria-label="Sonido"></button>
@@ -1247,6 +1294,7 @@ document.addEventListener('keydown', e => {
   if (!ACTIVE || !document.body.contains(ACTIVE.host)) return;
   const k = e.key.toLowerCase();
   if (k === 'enter') { const n = $('[data-next]'); if (n && !n.hidden && !n.disabled) { e.preventDefault(); n.click(); } return; }
+  if (k === 'o') { const sk = $('[data-skip]'); if (sk && !sk.hidden && !sk.disabled) { e.preventDefault(); sk.click(); } return; }
   const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
   if (ACTIVE.q.t === 'mc' && k in map) { const b = $(`[data-o="${map[k]}"]`, ACTIVE.host); if (b && !b.disabled) b.click(); }
   if (ACTIVE.q.t === 'vf' && (k === 'v' || k === 'f')) { const b = $(`[data-v="${k === 'v' ? 1 : 0}"]`, ACTIVE.host); if (b && !b.disabled) b.click(); }
@@ -1520,11 +1568,13 @@ function practice(it) {
 
 /* ================= ENTRENAR e INFINITO ================= */
 const RUN = { entrenar: null, infinito: null };
+// omitir: en Entrenar no tiene límite; en Infinito hay 3 comodines por partida. Omitir no cuenta como respuesta ni toca las cajas.
+const SKIPS = { entrenar: Infinity, infinito: 3 };
 function startRun(mode, cfg, seed) {
   const pl = pool(cfg);
   if (!pl.length) return false;
   const d = mode === 'infinito' ? { lives: 1, helps: 2 } : DIFF[cfg.diff];
-  RUN[mode] = { mode, cfg: JSON.parse(JSON.stringify(cfg)), pl, lives: d.lives, maxLives: d.lives, helps: d.helps, n: 0, ans: 0, ok: 0, streak: 0, best: 0, recent: [], retry: (seed || []).map((id, i) => ({ id, due: i * 2 + 1 })), failed: [], cur: null, st: null, over: false, done: false, ended: false, byCat: {} };
+  RUN[mode] = { mode, cfg: JSON.parse(JSON.stringify(cfg)), pl, lives: d.lives, maxLives: d.lives, helps: d.helps, n: 0, ans: 0, ok: 0, streak: 0, best: 0, recent: [], retry: (seed || []).map((id, i) => ({ id, due: i * 2 + 1 })), failed: [], cur: null, st: null, over: false, done: false, ended: false, byCat: {}, skips: SKIPS[mode] ?? Infinity, skipped: [] };
   if (curRoute() === mode) VIEWS[mode](); else location.hash = '#' + mode;
   return true;
 }
@@ -1548,6 +1598,7 @@ function hudHTML(R) {
     <span class="grp"><em>pregunta</em>${R.n}${R.cfg.limit ? '/' + R.cfg.limit : ''}</span>
     <span class="grp" role="img" aria-label="Racha: ${R.streak}">${spr('star', 3)}<span aria-hidden="true">${R.streak}</span></span>
     <span class="grp"><em>acierto</em>${pctS(R.ok, R.ans)}</span>
+    ${R.skips !== Infinity ? `<span class="grp" role="img" aria-label="Omitir: quedan ${R.skips}"><em>omitir</em>${R.skips}</span>` : R.skipped.length ? `<span class="grp"><em>omitidas</em>${R.skipped.length}</span>` : ''}
     ${R.mode === 'infinito' ? `<span class="grp">${spr('trophy', 3)}<em>récord</em>${Math.max(S.inf.best, R.ok)}</span>` : ''}
     <span class="sp"></span><button type="button" class="btn sm w" data-end>Terminar</button>`;
 }
@@ -1596,7 +1647,8 @@ function runView(R) {
       <div class="stage arena" id="arena">${animCanvas(ARENA_IDLE(), 2, 'actor')}<div class="combo" id="combo" hidden></div><div class="kotxt" id="kotxt" hidden>K.O.</div></div>
       <div class="hud" id="hud"></div></section>
     <div class="playcol"><section class="win"><div class="bar" id="qbar"><span class="ttl"></span><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div><div class="wb" id="qhost"></div></section>
-    <div class="nextrow"><span class="note" style="margin-right:auto">Atajos: <span class="kbd">1–4</span> alternativas · <span class="kbd">V</span>/<span class="kbd">F</span> · <span class="kbd">ENTER</span> siguiente</span><button type="button" class="btn p big" id="next" data-next hidden>Siguiente ▶</button></div></div></div>`;
+    <div class="offer" id="offer" hidden></div>
+    <div class="nextrow"><span class="note" style="margin-right:auto">Atajos: <span class="kbd">1–4</span> alternativas · <span class="kbd">V</span>/<span class="kbd">F</span> · <span class="kbd">O</span> omitir · <span class="kbd">ENTER</span> siguiente</span><button type="button" class="btn w" id="skip" data-skip>Omitir ⏭</button><button type="button" class="btn p big" id="next" data-next hidden>Siguiente ▶</button></div></div></div>`;
   if (!R.cur) runNext(R);
   const draw = () => {
     const q = R.cur;
@@ -1604,6 +1656,10 @@ function runView(R) {
     $('#qbar').className = 'bar ' + CATS[q.c].bar;
     $('#qbar .ttl').textContent = `${CATS[q.c].n.toLowerCase()}.exe — U${q.u} · ${UNAME[q.u]}`;
     const nx = $('#next'); nx.hidden = !R.st.done; nx.textContent = (R.over || R.done) ? 'Ver resultado ▶' : 'Siguiente ▶';
+    const sk = $('#skip'); sk.hidden = R.st.done || R.over || R.done || R.skips <= 0; sk.textContent = R.skips === Infinity ? 'Omitir ⏭' : `Omitir ⏭ (${R.skips})`;
+    sk.title = R.skips === Infinity ? 'Salta esta pregunta sin que cuente como error' : `Te quedan ${R.skips} comodines en esta partida`;
+    const of = $('#offer'); of.hidden = !R.offer;
+    if (R.offer) of.innerHTML = `${spr('bulb', 2)}<span>Omitiste una pregunta de ${CATS[R.offerCat].n.toLowerCase()}. ¿Quieres seguir esta ronda <b>sólo con preguntas de concepto</b>?</span><button type="button" class="btn sm p" data-onlycon>Sí, sólo concepto</button><button type="button" class="btn sm w" data-offerno>No, gracias</button>`;
     qView($('#qhost'), q, {
       mode: 'live', st: R.st, produce: R.cfg.produce,
       helps: { left: () => R.helps, use: () => { if (R.helps > 0) { if (R.helps !== Infinity) R.helps--; $('#hud').innerHTML = hudHTML(R); return true; } return false; } },
@@ -1619,6 +1675,20 @@ function runView(R) {
     runNext(R); draw(); $('#qhost').closest('.win').scrollIntoView({ block: 'start' }); window.scrollBy(0, -80);
   };
   $('#hud').onclick = e => { if (e.target.closest('[data-end]')) { R.quit = true; endRun(R); VIEWS[R.mode](); window.scrollTo(0, 0); } };
+  $('#skip').onclick = () => {
+    if (R.st.done || R.over || R.done || R.skips <= 0) return;
+    if (R.skips !== Infinity) R.skips--;
+    const was = R.cur; R.skipped.push(was.id);
+    if (was.c !== 'con' && R.mode === 'entrenar' && !R.offerSeen && R.cfg.cats.length > 1 && R.cfg.cats.includes('con')) { R.offer = true; R.offerCat = was.c; }
+    runNext(R); SFX.tick(); draw();
+  };
+  $('#offer').onclick = e => {
+    if (e.target.closest('[data-onlycon]')) {
+      const c2 = JSON.parse(JSON.stringify(R.cfg)); c2.cats = ['con']; const pl = pool(c2);
+      if (pl.length) { R.cfg = c2; R.pl = pl; R.retry = R.retry.filter(x => BYID[x.id] && BYID[x.id].c === 'con'); const sv = cfgGet(R.mode); sv.cats = ['con']; cfgSet(R.mode, sv); if (R.cur.c !== 'con' && !R.st.done) runNext(R); }
+      R.offer = false; R.offerSeen = true; draw();
+    } else if (e.target.closest('[data-offerno]')) { R.offer = false; R.offerSeen = true; draw(); }
+  };
 }
 function runSummary(R) {
   const inf = R.mode === 'infinito';
@@ -1632,6 +1702,7 @@ function runSummary(R) {
     ${inf && R.record ? `<p style="text-align:center">${spr('trophy', 3)} <b>¡Nuevo récord: ${R.ok}!</b></p>` : ''}
     <div class="bigscore"><div><b>${R.ans}</b><span>respondidas</span></div><div><b>${R.ok}</b><span>correctas (${pctS(R.ok, R.ans)})</span></div><div><b>${R.best}</b><span>mejor racha</span></div>${inf ? `<div><b>${S.inf.best}</b><span>récord</span></div>` : ''}</div>
     ${cats ? `<h3>Por contenido</h3>${cats}` : ''}
+    ${R.skipped && R.skipped.length ? `<h3>Omitidas (${new Set(R.skipped).size})</h3><p class="note">No cuentan como error ni cambian tus cajas. Vuelve a ellas cuando quieras.</p><ul class="list">${[...new Set(R.skipped)].slice(0, 12).map(id => { const it = BYID[id]; return it ? `<li><span class="tag c-${it.c}" style="margin:0">U${it.u}</span><span class="q">${it.kind === 'gen' ? 'Cálculo: ' + esc(it.name) : md(it.q)}</span><a class="btn sm w" href="#estudio-${it.u}">Estudiar</a></li>` : ''; }).join('')}</ul>` : ''}
     ${failed.length ? `<h3>Para repasar (${failed.length})</h3><ul class="list">${failed.map(id => { const it = BYID[id]; return `<li><span class="tag c-${it.c}" style="margin:0">U${it.u}</span><span class="q">${it.kind === 'gen' ? 'Cálculo: ' + esc(it.name) : md(it.q)}</span><a class="btn sm w" href="#estudio-${it.u}">Repasar</a></li>`; }).join('')}</ul>` : R.ans ? '<p>Sin errores en esta sesión. Sube la dificultad o mezcla más unidades.</p>' : ''}
     <div class="row" style="margin-top:20px">${failed.length ? `<button type="button" class="btn p" data-retry>${spr('target', 2)} Reintentar (falladas primero)</button>` : ''}<button type="button" class="btn o" data-again>Otra partida igual</button><button type="button" class="btn w" data-cfg>Cambiar configuración</button><a class="btn w" href="#panel">Ver panel</a></div>`)}</div>`;
   APP.onclick = e => {
@@ -1690,7 +1761,7 @@ function newOral(cfg) {
     const it = wpick(cand, x => BOXW[boxOf(x.id)]); used.add(it.id); usedU.add(it.u);
     return inst(it);
   });
-  return { cfg: JSON.parse(JSON.stringify(cfg)), qs, sts: qs.map(() => ({})), res: [], i: 0, ended: false };
+  return { cfg: JSON.parse(JSON.stringify(cfg)), qs, sts: qs.map(() => ({})), res: [], i: 0, ended: false, swaps: 2, swapped: 0 };
 }
 function vInterrogacion() {
   APP.onclick = null;
@@ -1714,7 +1785,7 @@ function oralView() {
   const O = ORAL, q = O.qs[O.i], st = O.sts[O.i];
   if (!st.t0) st.t0 = Date.now();
   APP.innerHTML = `<div class="grid play">
-    ${win(`interrogacion.exe — pregunta ${O.i + 1} de ${O.qs.length}`, 'm', `<div class="hud">${pipsHTML(O)}<span class="grp"><em>${O.cfg.pair ? 'modo dúo' : 'en voz alta'}</em></span><span class="sp"></span><span class="timer" id="otimer">${mmss(O.cfg.secs * 1000)}</span><button type="button" class="btn sm w" data-quit>Abandonar</button></div>`, '', '')}
+    ${win(`interrogacion.exe — pregunta ${O.i + 1} de ${O.qs.length}`, 'm', `<div class="hud">${pipsHTML(O)}<span class="grp"><em>${O.cfg.pair ? 'modo dúo' : 'en voz alta'}</em></span><span class="sp"></span><span class="timer" id="otimer">${mmss(O.cfg.secs * 1000)}</span>${!st.done && (O.swaps ?? 0) > 0 ? `<button type="button" class="btn sm t" data-swap title="Como pedirle otra pregunta al profe: se cambia por otra del mismo tipo">Cambiar pregunta (${O.swaps})</button>` : ''}<button type="button" class="btn sm w" data-quit>Abandonar</button></div>`, '', '')}
     <div class="dialog"><div class="dbust">${animCanvas(st.done ? (O.res[O.i] && O.res[O.i].ok ? 'retrato_feliz' : 'retrato_triste') : 'retrato_habla', 2)}<span class="dname">IRIS</span></div><p class="dtext" id="dtext"></p></div>
     <section class="win"><div class="bar ${CATS[q.c].bar}"><span class="ttl">${CATS[q.c].n.toLowerCase()}.exe — U${q.u} · ${esc(UNAME[q.u])}</span><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div><div class="wb" id="qhost"></div></section>
     <div class="nextrow"><button type="button" class="btn m big" id="next" data-next ${st.done ? '' : 'hidden'}>${O.i < O.qs.length - 1 ? 'Siguiente pregunta ▶' : 'Ver resultado ▶'}</button></div></div>`;
@@ -1738,6 +1809,16 @@ function oralView() {
   });
   $('#next').onclick = () => { if (O.i < O.qs.length - 1) { O.i++; oralView(); window.scrollTo(0, 0); } else { finishOral(); oralSummary(); window.scrollTo(0, 0); } };
   $('[data-quit]').onclick = () => { ORAL = null; vInterrogacion(); };
+  const sw = $('[data-swap]');
+  if (sw) sw.onclick = () => {
+    const used = new Set(O.qs.map(x => x.id)), inU = x => O.cfg.units.includes(x.u);
+    let pl = ITEMS.filter(x => x.c === q.c && x.t === q.t && inU(x) && !used.has(x.id));
+    if (!pl.length) pl = ITEMS.filter(x => x.c === q.c && inU(x) && !used.has(x.id));
+    if (!pl.length) pl = ITEMS.filter(x => x.c === q.c && !used.has(x.id));
+    if (!pl.length) return;
+    const it = wpick(pl, x => BOXW[boxOf(x.id)]);
+    O.qs[O.i] = inst(it); O.sts[O.i] = {}; O.swaps--; O.swapped++; SFX.tick(); oralView();
+  };
 }
 function finishOral() {
   const O = ORAL; if (O.ended) return; O.ended = true;
@@ -1869,9 +1950,22 @@ function simReview() {
 
 /* ================= PANEL ================= */
 /* ---------- sala de estudio: códigos de progreso para compartir en el grupo (sin servidor ni cuentas) ---------- */
+function whereNow() {
+  const h = (location.hash || '#inicio').slice(1), [n, a] = h.split('-');
+  const nm = { inicio: 'Inicio', estudio: 'Estudio', entrenar: 'Entrenar', interrogacion: 'Interrogación', simulacro: 'Simulacro', infinito: 'Infinito', panel: 'Panel' }[n] || 'Inicio';
+  let x = '';
+  if (n === 'estudio' && /^\d+$/.test(a || '')) x = ' · U' + a;
+  else if (n === 'estudio' && a === 'glosario') x = ' · Glosario';
+  else if (n === 'estudio' && (a || '').startsWith('lab')) x = ' · Laboratorio';
+  else if ((n === 'entrenar' || n === 'infinito') && RUN[n] && !RUN[n].ended && RUN[n].cur) x = ' · U' + RUN[n].cur.u;
+  else if (n === 'entrenar' && a === 'fund') x = ' · Fundamentos';
+  else if (n === 'interrogacion' && ORAL && !ORAL.ended) x = ' · U' + ORAL.qs[ORAL.i].u;
+  return nm + x;
+}
 function myCard() {
   return { v: 1, n: (S.prefs.nick || 'Yo').slice(0, 20), t: Date.now(), h: S.days[today()] || 0, nt: S.total.n, a: S.total.n ? Math.round(100 * S.total.ok / S.total.n) : null,
-    r: S.bestStreak || 0, i: S.inf.best || 0, s: S.sims.length ? S.sims[S.sims.length - 1].nota : null, u: UNITS.map(x => Math.round(mastery(x) * 100)) };
+    r: S.bestStreak || 0, i: S.inf.best || 0, s: S.sims.length ? S.sims[S.sims.length - 1].nota : null, u: UNITS.map(x => Math.round(mastery(x) * 100)),
+    d: Object.keys(S.days).length, dm: ITEMS.filter(x => boxOf(x.id) === 3).length, w: whereNow().slice(0, 40) };
 }
 const salaEnc = o => 'PIMQ1.' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 function salaDec(txt) {
@@ -1890,14 +1984,15 @@ function salaDec(txt) {
 /* ---------- sala en vivo (Firebase Realtime Database, sesión anónima) ---------- */
 const FB_CFG = { apiKey: 'AIzaSyDH7b2bhgpD037HWrNUs2Rc8OUKKisrHxE', authDomain: 'pim-quest-sala.firebaseapp.com', databaseURL: 'https://pim-quest-sala-default-rtdb.firebaseio.com', projectId: 'pim-quest-sala', appId: '1:814056969760:web:abd2a7adae5c6c6a230e45' };
 const FB_V = '13.5.0';
-let FB = null, FBP = null, SALA_LIVE = {}, SALA_ST = 'off', SALA_ERR = '', SALA_T = null;
+let FB = null, FBP = null, SALA_LIVE = {}, SALA_ST = 'off', SALA_ERR = '', SALA_T = null, FICHA = null;
 const salaGrp = v => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').slice(0, 24);
+const salaG = () => S.prefs.salaG || 'bme423';
 function salaClean(o) {
   if (!o || typeof o !== 'object') return null;
   const num = (x, lo, hi) => (typeof x === 'number' && isFinite(x)) ? Math.max(lo, Math.min(hi, x)) : null;
   const u = Array.isArray(o.u) ? o.u : (o.u && typeof o.u === 'object' ? Object.values(o.u) : []);
   return { n: String(o.n || '¿?').slice(0, 20), t: num(o.t, 0, 9e15) || 0, h: num(o.h, 0, 1e6) || 0, nt: num(o.nt, 0, 1e7) || 0, a: num(o.a, 0, 100), r: num(o.r, 0, 1e5) || 0, i: num(o.i, 0, 1e5) || 0, s: num(o.s, 1, 7), on: o.on === true,
-    u: UNITS.map((_, k) => num(u[k], 0, 100) || 0) };
+    u: UNITS.map((_, k) => num(u[k], 0, 100) || 0), d: num(o.d, 0, 1e5) || 0, dm: num(o.dm, 0, 1e6) || 0, w: typeof o.w === 'string' ? o.w.slice(0, 40) : '' };
 }
 function fbInit() {
   if (FBP) return FBP;
@@ -1906,7 +2001,7 @@ function fbInit() {
     const [A, U, D] = await Promise.all(['firebase-app.js', 'firebase-auth.js', 'firebase-database.js'].map(f => import(base + f)));
     const app = A.initializeApp(FB_CFG), auth = U.getAuth(app);
     const cred = await U.signInAnonymously(auth);
-    FB = { db: D.getDatabase(app), uid: cred.user.uid, d: D, conn: false, me: null, off: null };
+    FB = { db: D.getDatabase(app), uid: cred.user.uid, d: D, conn: false, me: null, off: null, wg: null };
     D.onValue(D.ref(FB.db, '.info/connected'), sn => {
       FB.conn = !!sn.val();
       if (FB.conn && FB.me) { D.onDisconnect(FB.me).update({ on: false }); salaWrite(); }
@@ -1922,46 +2017,129 @@ function salaWrite() {
   const c = myCard(); delete c.v;
   return FB.d.set(FB.me, Object.assign(c, { t: FB.d.serverTimestamp(), on: true })).catch(e => { SALA_ERR = e.code || e.message; salaPaint(); });
 }
-function salaPush(now) {
+function salaPush(now, ms = 8000) {
   if (!S.prefs.salaOn || !FB || !FB.me) return;
   clearTimeout(SALA_T);
-  if (now) salaWrite(); else SALA_T = setTimeout(salaWrite, 8000);
+  if (now) salaWrite(); else SALA_T = setTimeout(salaWrite, ms);
 }
 window.salaPush = salaPush;
-async function salaJoin() {
-  const g = S.prefs.salaG;
-  SALA_ST = 'conn'; SALA_ERR = ''; salaPaint();
+// mirar una sala: no escribe nada, sólo muestra a quienes se unieron
+async function salaWatch(g = salaG()) {
+  if (FB && FB.off && FB.wg === g) return;
+  if (SALA_ST !== 'live') SALA_ST = 'conn';
+  SALA_ERR = ''; salaPaint();
   try {
     const fb = await fbInit(), D = fb.d;
+    if (fb.off && fb.wg === g) return;
     if (fb.off) { fb.off(); fb.off = null; }
+    fb.wg = g; SALA_LIVE = {};
+    fb.off = D.onValue(D.ref(fb.db, `salas/${g}`), sn => { SALA_LIVE = sn.val() || {}; SALA_ST = 'live'; salaPaint(); },
+      e => { SALA_ST = 'err'; SALA_ERR = e.code || e.message; salaPaint(); });
+  } catch (e) { SALA_ST = 'err'; SALA_ERR = (e && (e.code || e.message)) || 'sin conexión'; salaPaint(); }
+}
+async function salaJoin() {
+  const g = salaG();
+  SALA_ERR = ''; if (SALA_ST !== 'live') SALA_ST = 'conn'; salaPaint();
+  try {
+    const fb = await fbInit(), D = fb.d;
     if (fb.me && fb.g !== g) { D.onDisconnect(fb.me).cancel(); await D.remove(fb.me).catch(() => { }); }
     fb.g = g; fb.me = D.ref(fb.db, `salas/${g}/${fb.uid}`);
     await salaWrite();
     D.onDisconnect(fb.me).update({ on: false });
-    fb.off = D.onValue(D.ref(fb.db, `salas/${g}`), sn => { SALA_LIVE = sn.val() || {}; SALA_ST = 'live'; salaPaint(); },
-      e => { SALA_ST = 'err'; SALA_ERR = e.code || e.message; salaPaint(); });
+    await salaWatch(g);
   } catch (e) { SALA_ST = 'err'; SALA_ERR = (e && (e.code || e.message)) || 'sin conexión'; salaPaint(); }
 }
 async function salaLeave() {
   S.prefs.salaOn = false; save();
   clearTimeout(SALA_T);
-  if (FB && FB.me) { const D = FB.d, me = FB.me; FB.me = null; if (FB.off) { FB.off(); FB.off = null; } D.onDisconnect(me).cancel(); await D.remove(me).catch(() => { }); }
-  SALA_LIVE = {}; SALA_ST = 'off'; salaPaint();
+  if (FB && FB.me) { const D = FB.d, me = FB.me; FB.me = null; D.onDisconnect(me).cancel(); await D.remove(me).catch(() => { }); }
+  salaPaint();
 }
 function salaErrTxt() {
   const e = String(SALA_ERR);
-  if (/fetch|import|network|unavailable|disconnected/i.test(e)) return 'No pude conectar con la sala en vivo: revisa tu internet. Si estás en la vista de Claude, abre <a href="https://aluxay.github.io/pim-quest/#panel" target="_blank" rel="noopener">aluxay.github.io/pim-quest</a>. Mientras tanto puedes usar los códigos de abajo.';
+  if (/fetch|import|network|unavailable|disconnected/i.test(e)) return 'No pude conectar con la sala en vivo: revisa tu internet. Si estás en la vista de Claude, abre <a href="https://aluxay.github.io/pim-quest/#panel" target="_blank" rel="noopener">aluxay.github.io/pim-quest</a>. Mientras tanto puedes usar los códigos del marcador.';
   if (/permission/i.test(e)) return 'La sala rechazó los datos (permiso denegado). Revisa que el nombre de sala tenga de 3 a 24 letras, números o guiones.';
   return `Problema con la sala: ${esc(e)}.`;
 }
-function salaPaint() { const w = $('#sala .wb'); if (w) w.innerHTML = salaHTML(); }
+const salaAgo = t => { const m = Math.round((Date.now() - t) / 60000); return m < 2 ? 'recién' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
+const salaHue = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const salaActive = c => c.on && Date.now() - c.t < 15 * 60000;
+// lista de jugadores de la sala, con la ficha propia aunque todavía no haya llegado desde el servidor
+function salaList() {
+  const td = new Date().toDateString(), mineUid = FB && FB.uid;
+  const list = Object.entries(SALA_LIVE).map(([k, v]) => { const c = salaClean(v); if (!c) return null; c.k = k; c.mine = S.prefs.salaOn && k === mineUid; return c; }).filter(Boolean);
+  if (S.prefs.salaOn && !list.some(c => c.mine)) { const c = salaClean(myCard()); c.k = mineUid || 'yo'; c.mine = true; c.on = true; list.push(c); }
+  list.forEach(c => { c.dom = Math.round(c.u.reduce((x, y) => x + y, 0) / c.u.length); c.hoy = new Date(c.t).toDateString() === td ? c.h : 0; });
+  return list;
+}
+function salaStatus() {
+  const others = salaList().filter(c => !c.mine && c.on).length;
+  return SALA_ST === 'err' ? ['err', 'Sin conexión'] : SALA_ST === 'live' && FB && FB.conn ? ['live', `En vivo · ${others} ${plural(others, 'compañero conectado', 'compañeros conectados')}`] : SALA_ST === 'off' ? ['off', 'Sala sin abrir'] : ['conn', 'Conectando…'];
+}
+function presDyn() {
+  const g = salaG(), list = salaList(), st = salaStatus();
+  const others = list.filter(c => !c.mine).sort((x, y) => (y.on - x.on) || (y.t - x.t));
+  const shown = others.filter(c => c.on || Date.now() - c.t < 7 * 864e5), mine = list.find(c => c.mine);
+  const chip = c => `<button type="button" class="pchip${c.on ? ' on' : ''}${c.mine ? ' me' : ''}" data-ficha="${esc(c.k)}" aria-label="Ver la ficha de ${esc(c.n)}"><span class="pav" style="--h:${salaHue(c.n)}" aria-hidden="true">${esc(c.n.trim().charAt(0).toUpperCase() || '?')}</span><span class="pn"><b>${esc(c.n)}${c.mine ? ' <small>(tú)</small>' : ''}</b><small><i class="dot${c.on ? ' on' : ''}" aria-hidden="true"></i>${c.on ? (salaActive(c) ? esc(c.w || 'estudiando ahora') : 'conectado') : salaAgo(c.t)}</small></span><span class="pdom" title="Dominio promedio">${c.dom}%</span></button>`;
+  return `<div class="arc-top"><span class="live s-${st[0]}" role="status"><i aria-hidden="true"></i>${st[1]}</span><span class="arc-g">sala <b>${esc(g)}</b></span></div>
+    <div class="pchips" role="list" aria-label="Compañeros de la sala">${mine ? `<span role="listitem">${chip(mine)}</span>` : ''}${shown.map(c => `<span role="listitem">${chip(c)}</span>`).join('')}</div>
+    ${!shown.length ? `<p class="note">${SALA_ST === 'live' ? 'Todavía no hay nadie más en esta sala.' : 'Buscando compañeros…'} Pásales la invitación: entran con un apodo y aparecen aquí solos.</p>` : `<p class="note">Toca a alguien para ver su ficha: cómo va en cada unidad y en qué te puede ayudar.</p>`}
+    ${SALA_ERR ? `<p class="note bad">${salaErrTxt()}</p>` : ''}`;
+}
+function presHTML() {
+  const g = salaG(), on = !!S.prefs.salaOn;
+  const join = on ? `<p class="presme">Estás en la sala <b>${esc(g)}</b> como <b>${esc(S.prefs.nick || 'Yo')}</b>. Tu avance se comparte solo mientras estudias.</p>`
+    : `<form class="arc-join" data-salajoin>
+        <label class="lbl">Tu apodo <input id="nick" class="glq" maxlength="20" required value="${esc(S.prefs.nick || '')}" placeholder="por ejemplo, Alexis" autocomplete="nickname"></label>
+        <button type="submit" class="btn p">Entrar a la sala</button>
+      </form>
+      <details class="gall salacfg"><summary>Cambiar de sala (ahora: ${esc(g)})</summary><label class="lbl">Nombre de la sala <input id="salag" class="glq" maxlength="24" value="${esc(g)}" title="De 3 a 24 letras, números o guiones"></label><p class="note">Todos los que escriban el mismo nombre de sala se ven entre sí. Se aplica al entrar.</p></details>`;
+  return `<div class="pres" data-on="${on ? 1 : 0}"><div class="pdyn">${presDyn()}</div>${join}
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn sm t" data-invite>Copiar invitación</button>${on ? '<button type="button" class="btn sm w" data-salaleave>Salir y borrar mis datos</button>' : ''}<span id="presmsg" class="note" role="status"></span></div></div>`;
+}
+function fichaHTML(c) {
+  const me = salaClean(myCard()), best = UNITS.map((u, k) => [u, c.u[k]]).sort((a, b) => b[1] - a[1]);
+  const teach = c.mine ? [] : UNITS.filter((u, k) => c.u[k] >= 60 && me.u[k] < 40 && c.u[k] - me.u[k] >= 25);
+  const learn = c.mine ? [] : UNITS.filter((u, k) => me.u[k] >= 60 && c.u[k] < 40 && me.u[k] - c.u[k] >= 25);
+  const uref = l => l.slice(0, 3).map(u => `<a href="#estudio-${u}">U${u} · ${esc(UNAME[u])}</a>`).join(', ');
+  return `<div class="fhead"><span class="pav big" style="--h:${salaHue(c.n)}" aria-hidden="true">${esc(c.n.trim().charAt(0).toUpperCase() || '?')}</span><div><h2 id="fichaT">${esc(c.n)}${c.mine ? ' <small>(tú)</small>' : ''}</h2><p class="note"><i class="dot${c.on ? ' on' : ''}" aria-hidden="true"></i> ${c.on ? (salaActive(c) ? 'Estudiando ahora' + (c.w ? ': <b>' + esc(c.w) + '</b>' : '') : 'Conectado') : 'Última actividad ' + salaAgo(c.t)}</p></div></div>
+    <div class="bigscore fst"><div><b>${c.dom}%</b><span>dominio promedio</span></div><div><b>${c.nt}</b><span>respuestas</span></div><div><b>${c.a == null ? '—' : c.a + '%'}</b><span>acierto</span></div><div><b>${c.r}</b><span>mejor racha</span></div><div><b>${c.hoy}</b><span>hoy</span></div><div><b>${c.dm}</b><span>dominadas</span></div><div><b>${c.d}</b><span>días de estudio</span></div><div><b>${c.s == null ? '—' : fmt(c.s, 1)}</b><span>último simulacro</span></div></div>
+    ${teach.length ? `<p class="fhint">${spr('bulb', 2)} <span><b>${esc(c.n)}</b> domina ${uref(teach)} y a ti todavía te cuesta. ¡Pídele que te la explique!</span></p>` : ''}
+    ${learn.length ? `<p class="fhint">${spr('star', 2)} <span>Tú vas mejor en ${uref(learn)}: puedes explicársela a <b>${esc(c.n)}</b>. Explicar es la mejor forma de estudiar.</span></p>` : ''}
+    <h3>Dominio por unidad${c.mine ? '' : ' <span class="note">(barra gruesa: ' + esc(c.n) + ' · barra fina: tú)</span>'}</h3>
+    <div class="funits">${UNITS.map((u, k) => `<div class="fur"><a href="#estudio-${u}" class="fun">U${u} · ${esc(UNAME[u])}</a><span class="fbar"><i class="them" style="width:${c.u[k]}%"></i>${c.mine ? '' : `<i class="mine" style="width:${me.u[k]}%"></i>`}</span><b>${c.u[k]}%</b></div>`).join('')}</div>
+    <p class="note">Fuerte en ${best.slice(0, 2).map(([u, v]) => `U${u} (${v}%)`).join(' y ')}. El dominio combina cuántas preguntas de la unidad vio y cuántas acierta.</p>`;
+}
+function fichaOpen(k) {
+  let d = $('#ficha');
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'ficha'; d.className = 'win ficha'; d.setAttribute('aria-labelledby', 'fichaT');
+    d.innerHTML = `<div class="bar m"><span class="ttl">ficha_de_jugador.sav</span><button type="button" class="fx" data-fclose aria-label="Cerrar ficha">×</button></div><div class="wb"></div>`;
+    document.body.append(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-fclose]') || e.target.closest('a[href^="#"]')) { d.close(); } });
+    d.addEventListener('close', () => { FICHA = null; });
+  }
+  FICHA = k; fichaPaint();
+  if (!d.open) d.showModal();
+}
+function fichaPaint() {
+  const d = $('#ficha'); if (!d || FICHA == null) return;
+  const c = salaList().find(x => x.k === FICHA); if (!c) return;
+  $('.wb', d).innerHTML = fichaHTML(c);
+}
+function salaPaint() {
+  const p = $('#pres .wb');
+  if (p) { const box = $('.pres', p); if (box && box.dataset.on === (S.prefs.salaOn ? '1' : '0')) $('.pdyn', box).innerHTML = presDyn(); else p.innerHTML = presHTML(); }
+  const w = $('#sala .wb'); if (w) w.innerHTML = salaHTML();
+  const b = $('#onlbtn');
+  if (b) { const on = salaList().filter(c => !c.mine && c.on); b.hidden = !on.length || SALA_ST !== 'live'; $('span', b).textContent = on.length; b.title = on.map(c => c.n).join(', ') + (on.length === 1 ? ' está conectado' : ' están conectados'); }
+  fichaPaint();
+}
 const SALA_SORT = { dom: ['Dominio', c => c.dom], nt: ['Respuestas', c => c.nt], r: ['Racha', c => c.r], h: ['Hoy', c => c.hoy] };
 function salaHTML() {
-  const g = S.prefs.salaG || 'bme423', on = !!S.prefs.salaOn;
-  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 2 ? 'recién' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
+  const g = salaG(), on = !!S.prefs.salaOn;
   const ucls = v => v < 25 ? 'h1' : v < 50 ? 'h2' : v < 75 ? 'h3' : 'h4';
   const strip = u => `<span class="ustrip" role="img" aria-label="Dominio por unidad: ${u.map((v, i) => `U${i + 1} ${v}%`).join(', ')}">${u.map((v, i) => `<i class="${ucls(v)}" title="U${i + 1}: ${v}%"></i>`).join('')}</span>`;
-  const st = !on ? ['off', 'Fuera de la sala'] : SALA_ST === 'err' ? ['err', 'Sin conexión'] : SALA_ST === 'live' && FB && FB.conn ? ['live', 'En vivo'] : ['conn', 'Conectando…'];
   const codes = (() => {
     const sala = Object.values(S.prefs.sala || {}).sort((x, y) => (y.nt || 0) - (x.nt || 0));
     return `<details class="gall"><summary>Sin internet: compartir con códigos</summary>
@@ -1969,35 +2147,20 @@ function salaHTML() {
       <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm p" data-salacopy>Copiar mi código</button></div>
       <textarea id="salain" rows="2" class="mono" spellcheck="false" aria-label="Códigos de tus compañeros" placeholder="Pega aquí uno o varios códigos PIMQ1..." style="margin-top:8px"></textarea>
       <div class="row" style="margin-top:6px"><button type="button" class="btn sm m" data-salaadd>Agregar códigos</button></div>
-      ${sala.length ? `<ul class="list">${sala.map(c => `<li><span class="q"><b>${esc(c.n)}</b> · ${c.nt} resp. · ${c.a == null ? '—' : c.a + '%'} · ${ago(c.t)}</span> <button type="button" class="btn sm w" data-salax="${esc(c.n.toLowerCase())}" aria-label="Quitar a ${esc(c.n)}">×</button></li>`).join('')}</ul>` : ''}</details>`;
+      ${sala.length ? `<ul class="list">${sala.map(c => `<li><span class="q"><b>${esc(c.n)}</b> · ${c.nt} resp. · ${c.a == null ? '—' : c.a + '%'} · ${salaAgo(c.t)}</span> <button type="button" class="btn sm w" data-salax="${esc(c.n.toLowerCase())}" aria-label="Quitar a ${esc(c.n)}">×</button></li>`).join('')}</ul>` : ''}</details>`;
   })();
-  const head = `<div class="arc-top"><span class="live s-${st[0]}" role="status"><i aria-hidden="true"></i>${st[1]}${on && st[0] === 'live' ? ` · ${Object.values(SALA_LIVE).filter(x => x && x.on === true).length} ${plural(Object.values(SALA_LIVE).filter(x => x && x.on === true).length, 'conectado', 'conectados')}` : ''}</span>${on ? `<span class="arc-g">sala <b>${esc(g)}</b></span>` : ''}</div>`;
-  if (!on) return `${head}
-    <form class="arc-join" data-salajoin>
-      <label class="lbl">Tu apodo <input id="nick" class="glq" maxlength="20" required value="${esc(S.prefs.nick || '')}" placeholder="por ejemplo, Alexis" autocomplete="nickname"></label>
-      <label class="lbl">Nombre de la sala <input id="salag" class="glq" maxlength="24" required value="${esc(g)}" minlength="3" title="De 3 a 24 letras, números o guiones"></label>
-      <button type="submit" class="btn p">Entrar a la sala</button>
-    </form>
-    <p class="note">Tus compañeros entran con el mismo nombre de sala y aparecen aquí solos, en vivo. Se comparte sólo tu apodo y tus puntajes; puedes salir y borrarlos cuando quieras.</p>
-    ${SALA_ERR ? `<p class="note bad">${salaErrTxt()}</p>` : ''}${codes}`;
   const sortK = SALA_SORT[S.prefs.salaSort] ? S.prefs.salaSort : 'dom';
-  const td = new Date().toDateString();
-  let list = Object.entries(SALA_LIVE).map(([k, v]) => { const c = salaClean(v); if (!c) return null; c.mine = FB && k === FB.uid; c.dom = Math.round(c.u.reduce((x, y) => x + y, 0) / c.u.length); c.hoy = new Date(c.t).toDateString() === td ? c.h : 0; return c; }).filter(Boolean);
-  if (!list.some(c => c.mine)) { const c = salaClean(myCard()); c.mine = true; c.on = true; c.dom = Math.round(c.u.reduce((x, y) => x + y, 0) / c.u.length); c.hoy = c.h; list.push(c); }
-  const f = SALA_SORT[sortK][1]; list.sort((x, y) => f(y) - f(x) || y.nt - x.nt);
-  const rows = list.map((c, k) => `<li class="brow${c.mine ? ' me' : ''}${k < 3 ? ' p' + (k + 1) : ''}">
-      <span class="rk" aria-label="Puesto ${k + 1}">${k + 1}</span>
-      <span class="who"><span class="nm"><b>${esc(c.n)}</b>${c.mine ? ' <small>(tú)</small>' : ''}</span><small class="seen"><i class="dot${c.on ? ' on' : ''}" aria-hidden="true"></i>${c.on ? 'estudiando ahora' : ago(c.t)}</small></span>
+  const list = salaList(), f = SALA_SORT[sortK][1]; list.sort((x, y) => f(y) - f(x) || y.nt - x.nt);
+  const rows = list.map((c, k) => `<li class="brow${c.mine ? ' me' : ''}${k < 3 ? ' p' + (k + 1) : ''}" data-ficha="${esc(c.k)}" tabindex="0" role="button" aria-label="Ficha de ${esc(c.n)}, puesto ${k + 1}">
+      <span class="rk" aria-hidden="true">${k + 1}</span>
+      <span class="who"><span class="nm"><b>${esc(c.n)}</b>${c.mine ? ' <small>(tú)</small>' : ''}</span><small class="seen"><i class="dot${c.on ? ' on' : ''}" aria-hidden="true"></i>${c.on ? (salaActive(c) ? esc(c.w || 'estudiando ahora') : 'conectado') : salaAgo(c.t)}</small></span>
       <span class="dom"><span class="dl"><span class="meter" aria-hidden="true"><i style="width:${c.dom}%"></i></span><b>${c.dom}%</b></span>${strip(c.u)}</span>
       <span class="kvs"><span class="kv"><b>${c.nt}</b><small>resp.</small></span><span class="kv"><b>${c.a == null ? '—' : c.a + '%'}</b><small>acierto</small></span><span class="kv"><b>${c.r}</b><small>racha</small></span><span class="kv"><b>${c.hoy}</b><small>hoy</small></span><span class="kv"><b>${c.s == null ? '—' : fmt(c.s, 1)}</b><small>simul.</small></span></span>
     </li>`).join('');
-  return `${head}
-    <div class="arc-sort" role="group" aria-label="Ordenar el marcador por">${Object.entries(SALA_SORT).map(([k, [lb]]) => `<button type="button" class="chip${k === sortK ? ' on' : ''}" aria-pressed="${k === sortK}" data-salasort="${k}">${lb}</button>`).join('')}</div>
-    <ol class="board" aria-label="Marcador de la sala ${esc(g)}">${rows}</ol>
-    ${list.length < 2 ? `<p class="note">Por ahora estás solo. Pasa a tus compañeros el enlace <b>aluxay.github.io/pim-quest</b> y el nombre de sala <b>${esc(g)}</b>.</p>` : ''}
-    ${SALA_ERR ? `<p class="note bad">${salaErrTxt()}</p>` : ''}
-    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn sm t" data-salasync>Enviar mi avance ahora</button><button type="button" class="btn sm w" data-salaleave>Salir y borrar mis datos</button><span id="salamsg" class="note" role="status"></span></div>
-    <p class="note">Tu avance se envía solo mientras estudias. El punto verde indica quién tiene PIM Quest abierto.</p>${codes}`;
+  return `${list.length ? `<div class="arc-sort" role="group" aria-label="Ordenar el marcador por">${Object.entries(SALA_SORT).map(([k, [lb]]) => `<button type="button" class="chip${k === sortK ? ' on' : ''}" aria-pressed="${k === sortK}" data-salasort="${k}">${lb}</button>`).join('')}</div>
+    <ol class="board" aria-label="Marcador de la sala ${esc(g)}">${rows}</ol>` : `<p class="note">${SALA_ST === 'live' ? 'Aún no hay nadie en el marcador de esta sala.' : 'Cargando el marcador…'}</p>`}
+    ${!on ? '<p class="note">Para aparecer en el marcador, escribe tu apodo en la ventana <b>compañeros.exe</b> (arriba).</p>' : `<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn sm t" data-salasync>Enviar mi avance ahora</button><span id="salamsg" class="note" role="status"></span></div>`}
+    ${codes}`;
 }
 function vPanel() {
   const top = focusTop(3);
@@ -2010,6 +2173,7 @@ function vPanel() {
   const sims = S.sims.slice(-12);
   const rep = P.report;
   APP.innerHTML = `<div class="grid dash">
+    ${win('compañeros.exe — estudia en grupo', 't', presHTML(), 's12', 'wb', 'pres')}
     ${win('foco.sys — estudia esto ahora', 'm', `<div class="dialog mini"><div class="dbust">${animCanvas((S.days[today()] || 0) ? 'retrato_confiada' : 'retrato_dormida', 2)}</div><p class="dtext">${(S.days[today()] || 0) ? `Hoy llevas ${S.days[today()]} ${plural(S.days[today()], 'respuesta', 'respuestas')}. Sigue con estas:` : 'Hoy todavía no practicamos… ¡despiértame con una ronda!'}</p></div>` + top.map((x, i) => `<div class="focusitem"><span class="rk">${i + 1}</span><span class="tx"><b>U${x.u} · ${esc(UNAME[x.u])}</b><small>${reason(x)}</small></span><span class="row" style="gap:6px"><a class="btn sm w" href="#estudio-${x.u}">Repasar</a><button type="button" class="btn sm p" data-train="${x.u}">Entrenar</button></span></div>`).join(''), 's5')}
     ${win('resumen.txt', 'y', `<div class="bigscore"><div><b>${S.total.n}</b><span>respuestas</span></div><div><b>${pctS(S.total.ok, S.total.n)}</b><span>acierto global</span></div><div><b>${S.bestStreak || 0}</b><span>mejor racha</span></div><div><b>${S.inf.best}</b><span>récord infinito</span></div></div><p class="note">Hoy: ${S.days[today()] || 0} ${plural(S.days[today()] || 0, 'respuesta', 'respuestas')}. Días de estudio: ${Object.keys(S.days).length}.</p>`, 's7')}
     ${win('mapa_de_calor — acierto por unidad y contenido', 'p', heat, 's7')}
@@ -2018,23 +2182,26 @@ function vPanel() {
     ${win('historial.hist', 'g', `<h3 style="margin-top:0">Simulacros</h3>${sims.length ? `<div class="bars">${sims.map(s => `<div title="${new Date(s.d).toLocaleString('es-CL')} · ${s.min} min · ${s.pct}%"><span>${fmt(s.nota, 1)}</span><i class="${s.nota >= 4 ? 'pass' : ''}" style="height:${Math.max(6, (s.nota - 1) / 6 * 100)}%"></i></div>`).join('')}</div><p class="note">Últimos ${sims.length}: nota de 1 a 7 (verde = sobre 4,0).</p>` : '<p>Sin simulacros todavía.</p>'}
       <h3>Interrogaciones</h3>${S.oral.length ? `<ul class="list">${S.oral.slice(-5).reverse().map(o => `<li><span class="st ${o.pct >= 60 ? 'ok' : 'no'}">${o.pct}%</span><span class="q">${new Date(o.d).toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' })} · nota ${fmt(nota(o.pct), 1)} · U${o.items.map(i => i.u).join(', U')}</span></li>`).join('')}</ul>` : '<p>Sin rondas todavía.</p>'}`, 's6')}
     ${win('calidad_del_banco.txt', 'p', `<p>${rep.total} preguntas fijas (${rep.por_categoria.con} concepto · ${rep.por_categoria.cal} cálculo · ${rep.por_categoria.cod} código) + ${GENS.length} generadores de cálculo con números nuevos.</p><p><b>Control de sesgo por largo:</b> la alternativa correcta es la más larga en el ${fmt(rep.mc_correcta_mas_larga_pct, 1)}% de las preguntas (el azar con 4 opciones da 25%); largo medio de la correcta / distractores = ${fmt(rep.mc_largo_correcta_vs_media_distractores, 2)}. Verdaderas en V/F: ${fmt(rep.vf_verdaderas_pct, 1)}%.</p><p class="note">Fuentes: láminas, guías, pauta de la Prueba 1 y enunciados de los labs en <a href="${BASE}" target="_blank" rel="noopener">aavelozb.github.io/bme423</a>.</p>`, 's6')}
-    ${win('sala.exe — marcador en vivo', 'm', salaHTML(), 's7', 'wb', 'sala')}
+    ${win('sala.exe — marcador del grupo', 'm', salaHTML(), 's7', 'wb', 'sala')}
     ${win('respaldo.json', 'y', `<p>Tu progreso se guarda en este navegador. Para pasarlo a otro dispositivo, copia el texto y pégalo allá en “Importar”.</p><textarea id="bk" rows="4" class="mono" aria-label="Respaldo del progreso" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button type="button" class="btn sm t" data-exp>${spr('floppy', 2)} Copiar respaldo</button><button type="button" class="btn sm w" data-imp>Importar lo pegado</button><button type="button" class="btn sm r" data-reset>Borrar progreso</button><span class="note" id="bkmsg"></span></div>`, 's6')}
   </div>`;
   const bk = $('#bk'); bk.value = JSON.stringify(S);
   APP.onsubmit = e => {
     const fm = e.target.closest('[data-salajoin]'); if (!fm) return; e.preventDefault();
-    const nk = $('#nick').value.trim().slice(0, 20), g = salaGrp($('#salag').value);
+    const nk = $('#nick').value.trim().slice(0, 20), gi = $('#salag'), g = salaGrp(gi ? gi.value : salaG());
     if (!nk) { $('#nick').focus(); return; }
-    if (g.length < 3) { $('#salag').setCustomValidity('Usa de 3 a 24 letras, números o guiones.'); $('#salag').reportValidity(); $('#salag').setCustomValidity(''); return; }
-    S.prefs.nick = nk; S.prefs.salaG = g; S.prefs.salaOn = true; save(); salaJoin();
+    if (g.length < 3) { const d = $('.salacfg'); if (d) d.open = true; gi.setCustomValidity('Usa de 3 a 24 letras, números o guiones.'); gi.reportValidity(); gi.setCustomValidity(''); return; }
+    S.prefs.nick = nk; S.prefs.salaG = g; S.prefs.salaOn = true; save(); salaPaint(); salaJoin();
   };
-  if (S.prefs.salaOn && (!FB || !FB.me || FB.g !== S.prefs.salaG)) salaJoin(); else salaPush(true);
+  if (S.prefs.salaOn && (!FB || !FB.me || FB.g !== S.prefs.salaG)) salaJoin(); else { salaWatch(); salaPush(true); }
+  APP.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.brow[data-ficha]')) { e.preventDefault(); fichaOpen(e.target.dataset.ficha); } };
   let armed = false;
   APP.onclick = e => {
+    const fc = e.target.closest('[data-ficha]'); if (fc) { fichaOpen(fc.dataset.ficha); return; }
     const t = e.target.closest('button'); if (!t) return;
     const msg = $('#bkmsg');
     if (t.dataset.train) trainUnit(+t.dataset.train);
+    else if ('invite' in t.dataset) { const g = salaG(); copyText(`¡Estudiemos juntos en PIM Quest! Entra a https://aluxay.github.io/pim-quest/?sala=${g}#panel y escribe tu apodo en la ventana «compañeros.exe».`, t).then(ok => { const m = $('#presmsg'); if (m) m.textContent = ok ? 'Invitación copiada: pégala en el chat del grupo.' : 'No se pudo copiar.'; }); }
     else if ('exp' in t.dataset) { bk.value = JSON.stringify(S); copyText(bk.value, t).then(ok => { if (!ok) bk.select(); }); }
     else if ('salacopy' in t.dataset) {
       const code = salaEnc(myCard()); copyText(`Mi progreso en PIM Quest (pégalo en Panel → sala.exe): ${code}`, t).then(ok => { t.textContent = ok ? 'Código copiado' : 'No se pudo copiar'; }); }
@@ -2150,6 +2317,12 @@ function setMotionIcon() {
   document.documentElement.classList.toggle('nomotion', !on);
 }
 function setMotion(v) { S.prefs.motion = v; save(); setMotionIcon(); buildScene(true); route(true); }
+function toast(html, ms = 7000) {
+  const t = $('#toast'); if (!t) return;
+  t.innerHTML = `<span>${html}</span><button type="button" class="btn sm w" data-tx>Entendido</button>`; t.hidden = false;
+  t.onclick = e => { if (e.target.closest('[data-tx]')) t.hidden = true; };
+  clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, ms);
+}
 function motionToast() {
   if (!SYS_REDUCE || S.prefs.motion) return;
   const t = $('#toast');
@@ -2157,6 +2330,629 @@ function motionToast() {
   t.hidden = false;
   t.onclick = e => { const b = e.target.closest('[data-mo]'); if (b) { t.hidden = true; setMotion(b.dataset.mo); } };
 }
+
+/* ================= Laboratorio visual: motor ================= */
+// Cada laboratorio calcula de verdad sobre imágenes sintéticas: nada es una imagen fija que aparente moverse.
+const LABS = [], LABMAP = {};
+function LAB(d) { LABS.push(d); LABMAP[d.id] = d; }
+const IM = (w, h = w, d) => ({ w, h, d: d || new Float32Array(w * h) });
+const imCopy = a => IM(a.w, a.h, new Float32Array(a.d));
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+function mkRng(seed) { let s = (seed >>> 0) || 1; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+function gaussR(r) { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+const LMEMO = {};
+const lmemo = (k, f) => LMEMO[k] || (LMEMO[k] = f());
+const f2 = (x, d = 2) => (x == null || !isFinite(x)) ? '—' : fmt(x, d);
+
+/* ---- figuras sintéticas ---- */
+// elipse en coordenadas normalizadas (x a la derecha, y hacia arriba, ambos en [-1, 1])
+function ellipse(img, val, a, b, x0, y0, deg = 0, mode = 'add') {
+  const { w, h, d } = img, c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
+  for (let j = 0; j < h; j++) {
+    const y = 1 - 2 * (j + 0.5) / h;
+    for (let i = 0; i < w; i++) {
+      const x = 2 * (i + 0.5) / w - 1, dx = x - x0, dy = y - y0, u = (dx * c + dy * s) / a, v = (-dx * s + dy * c) / b;
+      if (u * u + v * v <= 1) { const k = j * w + i; d[k] = mode === 'add' ? d[k] + val : val; }
+    }
+  }
+}
+// fantoma de Shepp-Logan modificado (Toft): cráneo, cerebro, ventrículos y pequeñas estructuras
+const SHEPP = [[1, .69, .92, 0, 0, 0], [-.8, .6624, .874, 0, -.0184, 0], [-.2, .11, .31, .22, 0, -18], [-.2, .16, .41, -.22, 0, 18], [.1, .21, .25, 0, .35, 0], [.1, .046, .046, 0, .1, 0], [.1, .046, .046, 0, -.1, 0], [.1, .046, .023, -.08, -.605, 0], [.1, .023, .023, 0, -.606, 0], [.1, .023, .046, .06, -.605, 0]];
+function phantom(n) {
+  return lmemo('ph' + n, () => { const a = IM(n); SHEPP.forEach(e => ellipse(a, ...e)); for (let k = 0; k < a.d.length; k++) a.d[k] = clamp(a.d[k] / 0.45); return a; });
+}
+function addNoise(img, sigma, seed = 7) { const r = mkRng(seed), o = imCopy(img); for (let k = 0; k < o.d.length; k++) o.d[k] += sigma * gaussR(r); return o; }
+function clampIm(img) { for (let k = 0; k < img.d.length; k++) img.d[k] = clamp(img.d[k]); return img; }
+// remuestreo bilineal para mostrar a otro tamaño
+function resize(img, w, h = w) {
+  const o = IM(w, h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const x = (i + 0.5) * img.w / w - 0.5, y = (j + 0.5) * img.h / h - 0.5;
+    o.d[j * w + i] = bilin(img, x, y);
+  }
+  return o;
+}
+function px(img, i, j, mode = 'rep') {
+  const { w, h } = img;
+  if (i < 0 || j < 0 || i >= w || j >= h) {
+    if (mode === 'zero') return 0;
+    if (mode === 'ref') { i = i < 0 ? -i - 1 : i >= w ? 2 * w - i - 1 : i; j = j < 0 ? -j - 1 : j >= h ? 2 * h - j - 1 : j; }
+    i = i < 0 ? 0 : i >= w ? w - 1 : i; j = j < 0 ? 0 : j >= h ? h - 1 : j;
+  }
+  return img.d[j * w + i];
+}
+function bilin(img, x, y, out = 'rep') {
+  const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j;
+  if (out === 'zero' && (x < -0.5 || y < -0.5 || x > img.w - 0.5 || y > img.h - 0.5)) return 0;
+  return (1 - a) * (1 - b) * px(img, i, j) + a * (1 - b) * px(img, i + 1, j) + (1 - a) * b * px(img, i, j + 1) + a * b * px(img, i + 1, j + 1);
+}
+
+/* ---- operaciones básicas ---- */
+function conv(img, k, kw, kh = kw, border = 'rep', flip = true) {
+  const { w, h } = img, o = IM(w, h), cx = kw >> 1, cy = kh >> 1;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    let s = 0;
+    for (let t = 0; t < kh; t++) for (let u = 0; u < kw; u++) {
+      const kk = flip ? k[(kh - 1 - t) * kw + (kw - 1 - u)] : k[t * kw + u];
+      if (kk) s += kk * px(img, i + u - cx, j + t - cy, border);
+    }
+    o.d[j * w + i] = s;
+  }
+  return o;
+}
+function gKernel(sigma) { const r = Math.max(1, Math.ceil(3 * sigma)), k = []; let s = 0; for (let i = -r; i <= r; i++) { const v = Math.exp(-i * i / (2 * sigma * sigma)); k.push(v); s += v; } return k.map(v => v / s); }
+function blur(img, sigma) {
+  if (sigma <= 0) return imCopy(img);
+  const k = gKernel(sigma), r = k.length >> 1, { w, h } = img, t = IM(w, h), o = IM(w, h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let s = 0; for (let u = -r; u <= r; u++) s += k[u + r] * px(img, i + u, j); t.d[j * w + i] = s; }
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let s = 0; for (let u = -r; u <= r; u++) s += k[u + r] * px(t, i, j + u); o.d[j * w + i] = s; }
+  return o;
+}
+function boxBlur(img, size) { const k = new Array(size * size).fill(1 / (size * size)); return conv(img, k, size); }
+function medianF(img, size) {
+  const { w, h } = img, o = IM(w, h), r = size >> 1, buf = new Float32Array(size * size);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    let n = 0; for (let t = -r; t <= r; t++) for (let u = -r; u <= r; u++) buf[n++] = px(img, i + u, j + t);
+    const a = buf.subarray(0, n).sort(); o.d[j * w + i] = a[n >> 1];
+  }
+  return o;
+}
+function grad(img, kind = 'sobel') {
+  const K = { sobel: [[-1, 0, 1, -2, 0, 2, -1, 0, 1], [-1, -2, -1, 0, 0, 0, 1, 2, 1]], prewitt: [[-1, 0, 1, -1, 0, 1, -1, 0, 1], [-1, -1, -1, 0, 0, 0, 1, 1, 1]] }[kind];
+  let gx, gy;
+  if (kind === 'roberts') { // diferencias cruzadas de 2 × 2
+    const { w, h } = img; gx = IM(w, h); gy = IM(w, h);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { gx.d[j * w + i] = px(img, i + 1, j + 1) - px(img, i, j); gy.d[j * w + i] = px(img, i, j + 1) - px(img, i + 1, j); }
+  } else { gx = conv(img, K[0], 3, 3, 'rep', false); gy = conv(img, K[1], 3, 3, 'rep', false); }
+  const m = IM(img.w, img.h); for (let k = 0; k < m.d.length; k++) m.d[k] = Math.hypot(gx.d[k], gy.d[k]);
+  return { gx, gy, m };
+}
+function stats(a, mask) {
+  let n = 0, s = 0, s2 = 0, mn = Infinity, mx = -Infinity;
+  for (let k = 0; k < a.length; k++) { if (mask && !mask[k]) continue; const v = a[k]; n++; s += v; s2 += v * v; if (v < mn) mn = v; if (v > mx) mx = v; }
+  const m = n ? s / n : 0; return { n, mean: m, sd: n ? Math.sqrt(Math.max(0, s2 / n - m * m)) : 0, min: mn, max: mx };
+}
+function mse(a, b) { let s = 0; for (let k = 0; k < a.d.length; k++) { const e = a.d[k] - b.d[k]; s += e * e; } return s / a.d.length; }
+const psnr = (a, b) => { const e = mse(a, b); return e > 0 ? 10 * Math.log10(1 / e) : Infinity; };
+function histo(a, bins, lo = 0, hi = 1, mask) {
+  const h = new Float64Array(bins), sc = bins / (hi - lo);
+  for (let k = 0; k < a.length; k++) { if (mask && !mask[k]) continue; let b = Math.floor((a[k] - lo) * sc); if (b < 0) b = 0; if (b >= bins) b = bins - 1; h[b]++; }
+  return h;
+}
+// Otsu sobre un histograma: devuelve umbral (en índice de nivel), curva σ²_B y medidas de la lámina
+function otsuH(h) {
+  const L = h.length; let N = 0; for (const v of h) N += v;
+  const p = Array.from(h, v => v / (N || 1)); let mT = 0; p.forEach((v, i) => mT += i * v);
+  let sT = 0; p.forEach((v, i) => sT += (i - mT) ** 2 * v);
+  const curve = new Float64Array(L); let w1 = 0, m = 0, best = 0, T = 0;
+  for (let t = 0; t < L; t++) {
+    w1 += p[t]; m += t * p[t]; const w2 = 1 - w1;
+    if (w1 > 1e-12 && w2 > 1e-12) { const m1 = m / w1, m2 = (mT - m) / w2, sb = w1 * w2 * (m1 - m2) ** 2; curve[t] = sb; if (sb > best) { best = sb; T = t; } }
+  }
+  let a1 = 0, b1 = 0; for (let i = 0; i <= T; i++) { a1 += p[i]; b1 += i * p[i]; }
+  return { T, curve, sb: best, sT, eta: sT > 0 ? best / sT : 0, w1: a1, w2: 1 - a1, m1: a1 ? b1 / a1 : 0, m2: (1 - a1) > 0 ? (mT - b1) / (1 - a1) : 0 };
+}
+function labelCC(mask, w, h, conn8 = true) { // componentes conexas por BFS
+  const lab = new Int32Array(w * h); let n = 0; const q = new Int32Array(w * h);
+  const nb = conn8 ? [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] : [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  for (let k = 0; k < w * h; k++) {
+    if (!mask[k] || lab[k]) continue; n++; let a = 0, b = 0; q[b++] = k; lab[k] = n;
+    while (a < b) { const c = q[a++], x = c % w, y = (c / w) | 0; for (const [dx, dy] of nb) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const kk = Y * w + X; if (mask[kk] && !lab[kk]) { lab[kk] = n; q[b++] = kk; } } }
+  }
+  return { lab, n };
+}
+function overlap(pred, ref) { // métricas de la lámina de evaluación (Seg. II)
+  let tp = 0, fp = 0, fn = 0, tn = 0;
+  for (let k = 0; k < ref.length; k++) { const s = !!pred[k], r = !!ref[k]; if (s && r) tp++; else if (s) fp++; else if (r) fn++; else tn++; }
+  const R = tp + fn, S = tp + fp;
+  return { tp, fp, fn, tn, dice: (R + S) ? 2 * tp / (R + S) : 1, jac: (tp + fp + fn) ? tp / (tp + fp + fn) : 1, sens: R ? tp / R : 1, esp: (tn + fp) ? tn / (tn + fp) : 1, prec: S ? tp / S : 1, ex: R ? tp / R : 0, fpr: R ? fp / R : 0, fnr: R ? fn / R : 0 };
+}
+
+/* ---- dibujo ---- */
+const CSSV = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const CMAPS = {
+  hot: [[0, 0, 0], [87, 16, 110], [188, 55, 84], [249, 142, 9], [252, 255, 164]],
+  div: [[59, 76, 192], [141, 176, 254], [221, 221, 221], [244, 154, 123], [180, 4, 38]],
+  lab: [[0, 0, 0], [255, 77, 94], [59, 209, 111], [123, 77, 255], [255, 212, 59], [35, 181, 174], [255, 166, 43], [255, 61, 180], [150, 150, 255], [120, 220, 120], [220, 120, 220], [90, 200, 250]]
+};
+function cmapRGB(name, t) {
+  const S = CMAPS[name]; t = clamp(t) * (S.length - 1); const i = Math.min(S.length - 2, Math.floor(t)), f = t - i;
+  return [0, 1, 2].map(c => S[i][c] + (S[i + 1][c] - S[i][c]) * f);
+}
+// pinta una imagen en un canvas: lo/hi fijan la ventana de visualización; ov = máscaras coloreadas encima
+function paint(cv, img, lo = 0, hi = 1, opt = {}) {
+  if (cv.width !== img.w || cv.height !== img.h) { cv.width = img.w; cv.height = img.h; }
+  const ctx = cv.getContext('2d'), n = img.w * img.h, id = ctx.createImageData(img.w, img.h), p = id.data, sc = 1 / ((hi - lo) || 1);
+  for (let k = 0; k < n; k++) {
+    const t = (img.d[k] - lo) * sc;
+    if (opt.cmap === 'lab') { const c = img.d[k] > 0 ? CMAPS.lab[(img.d[k] - 1) % (CMAPS.lab.length - 1) + 1] : CMAPS.lab[0]; p[4 * k] = c[0]; p[4 * k + 1] = c[1]; p[4 * k + 2] = c[2]; }
+    else if (opt.cmap) { const c = cmapRGB(opt.cmap, t); p[4 * k] = c[0]; p[4 * k + 1] = c[1]; p[4 * k + 2] = c[2]; }
+    else { const g = clamp(t) * 255; p[4 * k] = p[4 * k + 1] = p[4 * k + 2] = g; }
+    p[4 * k + 3] = 255;
+  }
+  for (const o of opt.ov || []) {
+    const [r, g, b] = o.c, a = o.a ?? 0.55;
+    for (let k = 0; k < n; k++) if (o.m[k]) { p[4 * k] = p[4 * k] * (1 - a) + r * a; p[4 * k + 1] = p[4 * k + 1] * (1 - a) + g * a; p[4 * k + 2] = p[4 * k + 2] * (1 - a) + b * a; }
+  }
+  ctx.putImageData(id, 0, 0);
+  if (opt.draw) { opt.draw(ctx); }
+}
+// gráfico simple con ejes: series de líneas o barras, líneas verticales y bandas
+function chart(cv, o) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth || 320, H = cv.clientHeight || 160;
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const ink = CSSV('--text') || '#1B1035', mut = CSSV('--muted') || '#5A4D86';
+  const L = 38, R = 8, T = 10, B = 26, pw = W - L - R, ph = H - T - B;
+  const [x0, x1] = o.x, [y0, y1] = o.y;
+  const X = x => L + (x - x0) / ((x1 - x0) || 1) * pw, Y = y => T + ph - (y - y0) / ((y1 - y0) || 1) * ph;
+  ctx.font = '11px Plex, system-ui, sans-serif'; ctx.fillStyle = mut; ctx.strokeStyle = mut; ctx.lineWidth = 1;
+  if (o.band) { ctx.fillStyle = o.band.c || 'rgba(255,212,59,.28)'; ctx.fillRect(X(Math.max(x0, o.band.a)), T, X(Math.min(x1, o.band.b)) - X(Math.max(x0, o.band.a)), ph); ctx.fillStyle = mut; }
+  ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(L, T + ph); ctx.lineTo(L + pw, T + ph); ctx.stroke();
+  const tk = o.xt || [x0, (x0 + x1) / 2, x1];
+  ctx.textAlign = 'center'; tk.forEach(v => ctx.fillText(typeof v === 'number' ? (Math.abs(v) >= 100 || Number.isInteger(v) ? Math.round(v) : fmt(v, 2)) : v, X(v), T + ph + 14));
+  ctx.textAlign = 'right'; (o.yt || [y0, y1]).forEach(v => ctx.fillText(Math.abs(v) >= 100 || Number.isInteger(v) ? Math.round(v) : fmt(v, 2), L - 4, Y(v) + 4));
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, L + pw, T + ph + 24); }
+  if (o.yl) { ctx.save(); ctx.translate(10, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText(o.yl, 0, 0); ctx.restore(); }
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T - 2, pw + 2, ph + 4); ctx.clip();
+  for (const s of o.series || []) {
+    const col = s.c || ink; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s.w || 2; ctx.setLineDash(s.dash || []);
+    const n = s.ys.length, xs = s.xs || s.ys.map((_, i) => x0 + (i + 0.5) * (x1 - x0) / n);
+    if (s.bars) { const bw = Math.max(1, pw / n - (n < 60 ? 1 : 0)); ctx.globalAlpha = s.alpha ?? 0.85; for (let i = 0; i < n; i++) { const y = Y(s.ys[i]); ctx.fillRect(X(xs[i]) - bw / 2, y, bw, T + ph - y); } ctx.globalAlpha = 1; }
+    else { ctx.beginPath(); for (let i = 0; i < n; i++) { const xx = X(xs[i]), yy = Y(s.ys[i]); if (i) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); } ctx.stroke(); }
+    if (s.dots) for (let i = 0; i < n; i++) { ctx.beginPath(); ctx.arc(X(xs[i]), Y(s.ys[i]), s.r || 3, 0, 7); ctx.fill(); }
+  }
+  ctx.setLineDash([]);
+  for (const v of o.vl || []) { ctx.strokeStyle = v.c || '#FF3DB4'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(v.x), T); ctx.lineTo(X(v.x), T + ph); ctx.stroke(); if (v.t) { ctx.fillStyle = v.c || '#FF3DB4'; ctx.textAlign = X(v.x) > L + pw * 0.7 ? 'right' : 'left'; ctx.fillText(v.t, X(v.x) + (ctx.textAlign === 'right' ? -4 : 4), T + 10); } }
+  for (const p of o.pts || []) { ctx.fillStyle = p.c || '#FF3DB4'; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), p.r || 4, 0, 7); ctx.fill(); }
+  ctx.restore();
+  if (o.legend) { let x = L + 6; ctx.textAlign = 'left'; o.legend.forEach(([t, c]) => { ctx.fillStyle = c; ctx.fillRect(x, T + 2, 10, 4); ctx.fillStyle = ink; ctx.fillText(t, x + 13, T + 8); x += ctx.measureText(t).width + 26; }); }
+}
+
+/* ---- montaje de un laboratorio ---- */
+function labCtlHTML(L) {
+  return L.ui.map((c, i) => {
+    const id = `lc-${L.id}-${i}`;
+    if (c.r) return `<div class="lc" data-i="${i}"><label for="${id}">${mdi(c.t)} <output id="${id}-o"></output></label><input type="range" id="${id}" min="${c.r[0]}" max="${c.r[1]}" step="${c.r[2] || 1}" value="${c.v}"></div>`;
+    if (c.o) return `<div class="lc" data-i="${i}"><span class="lct">${mdi(c.t)}</span><div class="chips lcs" role="group" aria-label="${esc(c.t)}">${c.o.map(([v, t]) => `<button type="button" class="chip" data-v="${esc(v)}">${t}</button>`).join('')}</div></div>`;
+    if (c.b) return `<div class="lc" data-i="${i}"><button type="button" class="btn sm ${c.cls || 'p'}" id="${id}">${c.t}</button></div>`;
+    if ('c' in c) return `<div class="lc" data-i="${i}"><label class="lchk"><input type="checkbox" id="${id}" ${c.v ? 'checked' : ''}> ${mdi(c.t)}</label></div>`;
+    if (c.note) return `<p class="note lc" data-i="${i}">${c.note}</p>`;
+    return '';
+  }).join('');
+}
+function labHTML(L) {
+  return `<div class="lab" data-lab="${L.id}">
+    <p class="lab-learn">${spr('bulb', 2)} <span><b>Qué vas a ver:</b> ${mdi(L.learn)}</span></p>
+    ${L.intro ? `<details class="lab-intro"><summary>La idea en 30 segundos</summary><div>${mdb(L.intro)}</div></details>` : ''}
+    <div class="lab-body"><div class="lab-ctl">${labCtlHTML(L)}</div>
+      <div class="lab-views">${L.views.map(v => `<figure class="lv${v.plot ? ' plot' : ''}${v.wide ? ' wide' : ''}" data-v="${v.k}"><canvas ${v.plot ? '' : 'class="px"'} aria-label="${esc(v.t)}"></canvas><figcaption><b>${v.t}.</b> <span class="vc">${v.c || ''}</span></figcaption></figure>`).join('')}</div></div>
+    <p class="lab-hover note" aria-live="polite"></p>
+    <dl class="lab-kv"></dl><div class="lab-extra"></div>
+    <div class="dialog mini lab-iris"><div class="dbust">${animCanvas('retrato_pensando', 2)}</div><p class="lead" aria-live="polite"></p></div>
+    ${L.reto ? `<details class="lab-reto"><summary>${spr('target', 2)} Retos para comprobar que lo entendiste</summary><ol>${L.reto.map(r => `<li>${mdi(r)}</li>`).join('')}</ol></details>` : ''}
+    ${L.refs ? `<p class="srcs">Material oficial: ${L.refs.map(srcLink).join(' ')}</p>` : ''}
+  </div>`;
+}
+function mountLab(host, id) {
+  const L = LABMAP[id]; if (!L || !host) return;
+  host.innerHTML = labHTML(L);
+  const root = $('.lab', host), st = { _root: root };
+  L.ui.forEach(c => { if (c.k && 'v' in c) st[c.k] = c.v; });
+  const views = {}; L.views.forEach(v => { views[v.k] = $(`.lv[data-v="${v.k}"] canvas`, root); });
+  const V = {
+    cv: k => views[k],
+    img: (k, img, lo, hi, opt) => paint(views[k], img, lo, hi, opt),
+    plot: (k, o) => chart(views[k], o),
+    cap: (k, t) => { const e = $(`.lv[data-v="${k}"] .vc`, root); if (e) e.innerHTML = mdi(t); },
+    loop: fn => { st._loop = fn; tick(); }
+  };
+  let raf = 0, mood = 'pensando', looping = false;
+  function tick() {
+    if (looping) return; looping = true;
+    const step = () => { if (!document.body.contains(root) || !st._loop) { looping = false; return; } const more = st._loop(); rerunNow(); if (more === false) { st._loop = null; looping = false; return; } requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  function syncCtl() {
+    L.ui.forEach((c, i) => {
+      const el = $(`.lc[data-i="${i}"]`, root); if (!el) return;
+      el.hidden = c.show ? !c.show(st) : false;
+      if (c.r) { const inp = $('input', el); if (+inp.value !== +st[c.k]) inp.value = st[c.k]; $('output', el).textContent = c.f ? c.f(st[c.k], st) : st[c.k]; }
+      if (c.o) $$('[data-v]', el).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v) === String(st[c.k])));
+      if ('c' in c) $('input', el).checked = !!st[c.k];
+    });
+  }
+  function rerunNow() {
+    try {
+      const r = L.run(st, V) || {};
+      $('.lab-kv', root).innerHTML = (r.kv || []).map(([a, b]) => `<div><dt>${mdi(a)}</dt><dd>${mdi(String(b))}</dd></div>`).join('');
+      if (r.iris != null) $('.lab-iris .lead', root).innerHTML = mdi(r.iris);
+      $('.lab-extra', root).innerHTML = r.html || '';
+      const m = r.mood || 'pensando';
+      if (m !== mood) { mood = m; $('.lab-iris .dbust', root).innerHTML = animCanvas('retrato_' + m, 2); }
+    } catch (e) { console.error('lab', L.id, e); }
+  }
+  const rerun = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { syncCtl(); rerunNow(); }); };
+  st._rerun = rerun;
+  $('.lab-ctl', root).addEventListener('input', e => {
+    const el = e.target.closest('.lc'); if (!el) return; const c = L.ui[+el.dataset.i];
+    if (c.r) st[c.k] = +e.target.value; else if ('c' in c) st[c.k] = e.target.checked;
+    if (c.on) c.on(st); rerun();
+  });
+  $('.lab-ctl', root).addEventListener('click', e => {
+    const el = e.target.closest('.lc'); if (!el) return; const c = L.ui[+el.dataset.i];
+    const b = e.target.closest('button'); if (!b) return;
+    if (c.o) { const v = b.dataset.v; st[c.k] = isNaN(+v) || v === '' ? v : +v; if (c.on) c.on(st); rerun(); }
+    else if (c.b) { c.b(st, V, tick); rerun(); }
+  });
+  $('.lab-extra', root).addEventListener('click', e => { if (L.xclick && L.xclick(st, e.target) !== false) rerun(); });
+  $('.lab-extra', root).addEventListener('change', e => { if (L.xinput && L.xinput(st, e.target) !== false) rerun(); });
+  const pos = (cv, e) => { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * cv.width), Math.floor((e.clientY - r.top) / r.height * cv.height), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  L.views.forEach(v => {
+    const cv = views[v.k];
+    if (L.click) cv.addEventListener('click', e => { const p = pos(cv, e); if (L.click(st, v.k, ...p) !== false) rerun(); });
+    if (L.hover) { cv.addEventListener('mousemove', e => { const t = L.hover(st, v.k, ...pos(cv, e)); $('.lab-hover', root).innerHTML = t ? mdi(t) : ''; }); cv.addEventListener('mouseleave', () => { $('.lab-hover', root).innerHTML = ''; }); }
+  });
+  if (L.init) L.init(st);
+  syncCtl(); rerunNow();
+  if (L.mounted) L.mounted(st, V, root, tick);
+  return st;
+}
+const labsOf = u => LABS.filter(l => l.u === u);
+
+/* ---- U1 · Fundamentos, ruido y DICOM ---- */
+function zonePlate(n) { // anillos cuya frecuencia crece con el radio; en la esquina llega justo a Nyquist
+  return lmemo('zp' + n, () => { const a = IM(n), c = n / 2, al = Math.PI / (n * Math.SQRT2); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = i + 0.5 - c, y = j + 0.5 - c; a.d[j * n + i] = 0.5 + 0.5 * Math.cos(al * (x * x + y * y)); } return a; });
+}
+LAB({
+  id: 'muestreo', u: 1, t: 'Muestreo, cuantización y aliasing',
+  learn: 'cómo cambia una imagen al tener **menos píxeles** (muestreo) o **menos niveles de gris** (cuantización), y por qué aparecen patrones falsos (aliasing).',
+  intro: 'Digitalizar exige dos discretizaciones:\n- **Muestreo**: discretiza las **coordenadas**. Menos muestras = píxeles más grandes = menos detalle espacial.\n- **Cuantización**: discretiza la **amplitud**. Con $b$ bits hay $L = 2^b$ niveles; con pocos niveles un degradé se vuelve escalones (**falsos contornos**).\n- **Aliasing**: si la imagen tiene detalles más finos que lo que la grilla puede representar (más de medio ciclo por píxel), esos detalles reaparecen como patrones falsos de baja frecuencia. Promediar antes de muestrear (filtro antialiasing) lo evita.',
+  ui: [
+    { k: 'img', t: 'Imagen', o: [['ph', 'Fantoma'], ['zp', 'Anillos finos']], v: 'zp' },
+    { k: 'f', t: 'Paso de muestreo', r: [0, 4, 1], v: 2, f: v => `${2 ** v} px → ${256 >> v}×${256 >> v}` },
+    { k: 'aa', t: 'Promediar antes de muestrear (antialiasing)', c: 1, v: false },
+    { k: 'b', t: 'Bits por píxel', r: [1, 8, 1], v: 8, f: v => `${v} bits = ${2 ** v} niveles` }
+  ],
+  views: [{ k: 'a', t: 'Original (256 × 256, 8 bits)', c: 'Referencia sin degradar.' }, { k: 'b', t: 'Digitalizada', c: '' }, { k: 'h', t: 'Histograma de la digitalizada', plot: 1, c: 'Cada barra es un nivel de gris disponible.' }],
+  run(st, V) {
+    const src = st.img === 'ph' ? phantom(256) : zonePlate(256), k = 2 ** st.f, N = 256 / k, L = 2 ** st.b;
+    const s = IM(N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      let v;
+      if (st.aa) { v = 0; for (let t = 0; t < k; t++) for (let u = 0; u < k; u++) v += src.d[(j * k + t) * 256 + i * k + u]; v /= k * k; }
+      else v = src.d[(j * k + (k >> 1)) * 256 + i * k + (k >> 1)];
+      s.d[j * N + i] = Math.round(clamp(v) * (L - 1)) / (L - 1);
+    }
+    const up = IM(256); for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) up.d[j * 256 + i] = s.d[((j / k) | 0) * N + ((i / k) | 0)];
+    V.img('a', src); V.img('b', s);
+    V.cap('b', `${N} × ${N} píxeles, ${L} niveles. Se muestra al mismo tamaño para comparar.`);
+    const bins = Math.min(L, 64), h = histo(s.d, bins); const mx = Math.max(...h);
+    V.plot('h', { x: [0, 1], y: [0, 1], series: [{ ys: Array.from(h, v => v / mx), bars: 1, c: CSSV('--pur') }], xl: 'nivel de gris', xt: [0, 0.5, 1] });
+    const bits = N * N * st.b, p = psnr(src, up);
+    let iris, mood = 'pensando';
+    if (st.img === 'zp' && k > 1 && !st.aa) { iris = `**Aliasing.** Con paso ${k} sólo caben detalles de hasta $1/(2\\cdot${k})$ ciclos por píxel original. Los anillos más finos no desaparecen: **se pliegan** y reaparecen como anillos falsos más gruesos. Activa *Promediar antes de muestrear* y compara.`; mood = 'sorpresa'; }
+    else if (st.img === 'zp' && k > 1) { iris = 'Al promediar cada bloque antes de muestrear, los detalles que no caben en la nueva grilla se **atenúan** en vez de transformarse en patrones falsos: pierdes detalle, pero lo que ves es verdadero.'; mood = 'feliz'; }
+    else if (st.b <= 4) { iris = `Con ${L} niveles los degradés se vuelven escalones: son **falsos contornos**, un efecto de la **cuantización** (amplitud), no del muestreo. Por eso la imagen se ve "posterizada" aunque tenga los mismos píxeles.`; mood = 'sorpresa'; }
+    else if (k >= 4) { iris = `Con ${N} × ${N} píxeles cada píxel cubre ${k} × ${k} del original: los bordes se ven en **escalera** y los objetos pequeños se funden con su entorno (efecto de volumen parcial).`; }
+    else iris = `Memoria = filas × columnas × bits = ${N}·${N}·${st.b} = ${bits.toLocaleString('es-CL')} bits. Bajar los bits de 8 a 4 ahorra la mitad; reducir el muestreo a la mitad en cada eje ahorra tres cuartos.`;
+    return { kv: [['Matriz', `${N} × ${N}`], ['Niveles $L = 2^b$', L], ['Memoria', `${(bits / 8192).toLocaleString('es-CL', { maximumFractionDigits: 1 })} KB`], ['Detalle máximo representable', `${f2(0.5 / k, 3)} ciclos/píxel orig.`], ['PSNR frente al original', isFinite(p) ? f2(p, 1) + ' dB' : '∞']], iris, mood };
+  },
+  reto: ['Con el fantoma, ¿desde cuántos bits dejan de notarse los falsos contornos?', 'Con los anillos y paso 4, ¿dónde aparecen los anillos falsos: en el centro o hacia los bordes? ¿Por qué ahí?', 'Explica en una frase por qué promediar antes de muestrear evita el aliasing aunque la imagen pierda nitidez.'],
+  refs: [['0201', 20], ['0201', 21], ['0201', 22], ['0201', 23]]
+});
+
+function testPattern(n) { // fondo, cuadrado y círculo: tres regiones planas para leer la forma del ruido en el histograma
+  return lmemo('tp' + n, () => { const a = IM(n), c = n / 2; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let v = 0.25; if (i > n * 0.2 && i < n * 0.8 && j > n * 0.2 && j < n * 0.8) v = 0.5; if ((i - c) ** 2 + (j - c) ** 2 < (n * 0.17) ** 2) v = 0.75; a.d[j * n + i] = v; } return a; });
+}
+const NOISE_T = { g: 'Gaussiano', ra: 'Rayleigh', er: 'Erlang (gamma)', ex: 'Exponencial', un: 'Uniforme', im: 'Impulsivo (sal y pimienta)' };
+function noisy(img, type, s, seed = 11) {
+  const r = mkRng(seed), o = imCopy(img), d = o.d;
+  const sr = s / Math.sqrt((4 - Math.PI) / 2), aE = Math.SQRT2 / Math.max(s, 1e-6), aX = 1 / Math.max(s, 1e-6);
+  for (let k = 0; k < d.length; k++) {
+    let z = 0;
+    if (type === 'g') z = s * gaussR(r);
+    else if (type === 'ra') z = sr * Math.sqrt(-2 * Math.log(1 - r()));
+    else if (type === 'er') z = -(Math.log(1 - r()) + Math.log(1 - r())) / aE;
+    else if (type === 'ex') z = -Math.log(1 - r()) / aX;
+    else if (type === 'un') z = (r() * 2 - 1) * Math.sqrt(3) * s;
+    else if (type === 'im') { const u = r(), p = Math.min(0.5, s * 2.5); if (u < p / 2) { d[k] = 0; continue; } if (u < p) { d[k] = 1; continue; } }
+    d[k] += z;
+  }
+  return o;
+}
+LAB({
+  id: 'ruido', u: 1, t: 'Modelos de ruido',
+  learn: 'la **forma** de cada tipo de ruido de la lámina leyendo el histograma de una imagen con regiones planas, y cómo cambia la media y la SNR.',
+  intro: 'Modelo de degradación aditivo: $g(x,y) = f(x,y) + \\eta(x,y)$.\n- La imagen de prueba tiene **tres regiones planas** (25 %, 50 % y 75 % de gris). Si no hubiera ruido, el histograma tendría tres rayas.\n- Con ruido, cada raya se ensancha y toma la **forma de la densidad del ruido**: así se identifica el modelo en una región homogénea.\n- $\\mathrm{SNR}=\\mu/\\sigma$ medida en una región plana: más alta = menos ruido relativo.',
+  ui: [
+    { k: 't', t: 'Tipo de ruido', o: Object.entries(NOISE_T), v: 'g' },
+    { k: 's', t: 'Intensidad (desviación estándar)', r: [0, 0.15, 0.005], v: 0.05, f: v => f2(v, 3) }
+  ],
+  views: [{ k: 'a', t: 'Con ruido', c: 'Fondo 0,25 · cuadrado 0,50 · círculo 0,75.' }, { k: 'h', t: 'Histograma', plot: 1, wide: 1, c: 'Las líneas marcan los tres niveles limpios.' }],
+  run(st, V) {
+    const n = 160, f = testPattern(n), g = noisy(f, st.t, st.s);
+    V.img('a', g);
+    const lo = -0.25, hi = 1.25, bins = 150, h = histo(g.d, bins, lo, hi), mx = Math.max(...h);
+    V.plot('h', { x: [lo, hi], y: [0, 1], series: [{ ys: Array.from(h, v => v / mx), bars: 1, c: CSSV('--pur') }], vl: [{ x: 0.25, c: '#23B5AE' }, { x: 0.5, c: '#23B5AE' }, { x: 0.75, c: '#23B5AE' }], xt: [0, 0.25, 0.5, 0.75, 1], xl: 'intensidad' });
+    const roi = new Uint8Array(n * n); for (let j = 4; j < 26; j++) for (let i = 4; i < 26; i++) roi[j * n + i] = 1;
+    const s = stats(g.d, roi);
+    const txt = {
+      g: 'El **gaussiano** es simétrico alrededor del nivel limpio y no cambia la media. Modela el ruido electrónico y térmico del sensor; un promedio o un filtro gaussiano lo atenúan.',
+      ra: 'El **Rayleigh** sólo toma valores positivos y es asimétrico: **sube la media** de cada región. Un ejemplo médico: el fondo sin señal de una resonancia de magnitud sigue una distribución de Rayleigh.',
+      er: 'El **Erlang (gamma)** tiene una cola larga hacia la derecha: la mayoría de los píxeles se desplaza poco y unos pocos mucho. También desplaza la media hacia arriba.',
+      ex: 'El **exponencial** es un caso particular del Erlang: máximo junto al nivel limpio y cola decreciente hacia valores mayores.',
+      un: 'El **uniforme** reparte el ruido por igual dentro de un intervalo: el histograma de cada región es un rectángulo. Sirve como modelo de referencia, por ejemplo del error de cuantización.',
+      im: 'El **impulsivo** no suma un poco a todos: reemplaza algunos píxeles por negro o blanco (sal y pimienta). Aparecen picos en 0 y 1. La **mediana** lo elimina mucho mejor que el promedio (lo verás en U3).'
+    }[st.t];
+    return { kv: [['Media en el fondo (limpio = 0,25)', f2(s.mean, 3)], ['Desviación en el fondo', f2(s.sd, 3)], ['SNR del fondo $\\mu/\\sigma$', s.sd > 1e-6 ? f2(s.mean / s.sd, 1) : '∞'], ['PSNR de la imagen', f2(psnr(clampIm(imCopy(g)), f), 1) + ' dB']], iris: txt, mood: st.s > 0.1 ? 'sorpresa' : 'pensando' };
+  },
+  reto: ['¿Qué tipos de ruido desplazan la media del fondo? ¿Cuáles la dejan en 0,25?', 'Con el ruido impulsivo, ¿por qué la desviación del fondo es grande aunque la mayoría de los píxeles esté intacta?', 'Si sólo tuvieras la imagen ruidosa, ¿cómo estimarías el tipo de ruido? (pista: lámina de estimación de parámetros).'],
+  refs: [['0202', 2], ['0202', 3], ['0202', 7]]
+});
+
+function chestCT(n = 256) { // tórax sintético en unidades Hounsfield (HU)
+  return lmemo('ct' + n, () => {
+    const a = IM(n); a.d.fill(-1000); const r = mkRng(5);
+    const E = (v, cx, cy, rx, ry, deg = 0) => ellipse(a, v, 2 * rx / n, 2 * ry / n, 2 * cx / n - 1, 1 - 2 * cy / n, deg, 'set');
+    E(-100, 128, 132, 114, 86); E(45, 128, 132, 107, 79); E(-90, 128, 130, 97, 69);
+    E(-850, 80, 128, 40, 58, 8); E(-850, 176, 128, 40, 58, -8);
+    E(-600, 70, 152, 12, 10); // vidrio esmerilado: sólo se distingue en ventana de pulmón
+    for (const cx of [80, 176]) for (let t = 0; t < 45; t++) { const ang = r() * 6.283, rad = Math.sqrt(r()) * 0.85; const x = cx + Math.cos(ang) * 40 * rad, y = 128 + Math.sin(ang) * 58 * rad, rr = 0.8 + r() * 1.4; E(35, x, y, rr, rr); }
+    E(30, 186, 110, 4, 4); // nódulo pulmonar
+    E(40, 136, 150, 30, 27, -20);
+    E(170, 128, 112, 11, 11); E(150, 110, 118, 10, 10); E(170, 150, 182, 10, 10);
+    E(40, 128, 92, 10, 10); E(-1000, 128, 92, 8, 8);
+    E(30, 138, 176, 5, 5);
+    E(900, 128, 200, 17, 17); E(250, 128, 200, 14, 14); E(15, 128, 224, 7, 7); E(650, 128, 238, 12, 6);
+    E(500, 128, 54, 12, 5);
+    for (const deg of [25, 50, 75, 105, 130, 155, 205, 230, 255, 285, 310, 335]) {
+      const t = deg * Math.PI / 180, x = 128 + Math.cos(t) * 101, y = 132 + Math.sin(t) * 74;
+      E(800, x, y, 6, 4, -deg); E(250, x, y, 3.5, 2, -deg);
+    }
+    for (let k = 0; k < a.d.length; k++) a.d[k] += (a.d[k] > -950 ? 8 : 3) * gaussR(r);
+    return a;
+  });
+}
+const WPRE = { pul: ['Pulmón', 1500, -600], med: ['Mediastino', 350, 50], hue: ['Hueso', 1800, 400], abd: ['Abdomen', 400, 50] };
+LAB({
+  id: 'ventana', u: 1, t: 'Ventana de visualización DICOM (nivel y ancho)',
+  learn: 'cómo **WindowCenter** (nivel, $L$) y **WindowWidth** (ancho, $W$) eligen qué tramo de unidades Hounsfield se ve en gris; todo lo demás queda negro o blanco.',
+  intro: 'Una TC guarda valores en **unidades Hounsfield** (aire ≈ −1000, grasa ≈ −100, agua 0, tejidos blandos ≈ 40, hueso cortical ≈ 1000). La pantalla sólo muestra 256 grises, así que se elige una ventana:\n$$g=\\operatorname{clip}\\!\\left(\\frac{\\mathrm{HU}-(L-W/2)}{W},\\,0,\\,1\\right)\\cdot 255$$\n- Lo que está bajo $L-W/2$ se ve **negro**; sobre $L+W/2$, **blanco**.\n- Cada nivel de gris abarca $W/256$ HU: una ventana **estrecha** da más contraste en un tramo corto.\n- En DICOM, el valor almacenado se pasa a HU con `RescaleSlope` y `RescaleIntercept` antes de aplicar la ventana.',
+  ui: [
+    { k: 'p', t: 'Ventanas de la actividad del Lab 1', o: Object.entries(WPRE).map(([k, v]) => [k, v[0]]).concat([['cus', 'Personalizada']]), v: 'pul', on: st => { const w = WPRE[st.p]; if (w) { st.W = w[1]; st.L = w[2]; } } },
+    { k: 'L', t: 'Nivel $L$ (centro, HU)', r: [-1000, 1000, 10], v: -600, on: st => { st.p = 'cus'; } },
+    { k: 'W', t: 'Ancho $W$ (HU)', r: [10, 3000, 10], v: 1500, on: st => { st.p = 'cus'; } }
+  ],
+  views: [{ k: 'a', t: 'Rango completo', c: '−1000 a +1000 HU repartidos en 256 grises: casi todo se ve gris medio.' }, { k: 'b', t: 'Con la ventana elegida', c: '' }, { k: 'h', t: 'Histograma de HU y función de la ventana', plot: 1, wide: 1, c: 'Barras: cuántos píxeles hay en cada valor HU (escala logarítmica). Línea: gris asignado.' }],
+  hover(st, k, x, y) { const a = chestCT(); if (x < 0 || y < 0 || x >= a.w || y >= a.h) return ''; const v = a.d[y * a.w + x], g = Math.round(clamp((v - (st.L - st.W / 2)) / st.W) * 255); return `Píxel (${x}, ${y}): **${Math.round(v)} HU** → gris ${g}`; },
+  run(st, V) {
+    const a = chestCT(), lo = st.L - st.W / 2, hi = st.L + st.W / 2;
+    V.img('a', a, -1000, 1000); V.img('b', a, lo, hi);
+    V.cap('b', `Ventana [${Math.round(lo)}, ${Math.round(hi)}] HU. Pasa el cursor para leer el valor HU de cada píxel.`);
+    const bins = 110, h = histo(a.d, bins, -1100, 1100), lg = Array.from(h, v => Math.log10(1 + v)), mx = Math.max(...lg);
+    const xs = [-1100, lo, hi, 1100], ys = xs.map(x => clamp((x - lo) / st.W));
+    V.plot('h', { x: [-1100, 1100], y: [0, 1], band: { a: lo, b: hi }, series: [{ ys: lg.map(v => v / mx), bars: 1, c: CSSV('--lav2') || '#D9C8FF' }, { xs, ys, c: CSSV('--mag') || '#FF3DB4', w: 2.5 }], xt: [-1000, -500, 0, 500, 1000], xl: 'HU' });
+    let neg = 0, pos = 0; for (const v of a.d) { if (v < lo) neg++; else if (v > hi) pos++; }
+    const N = a.d.length;
+    const msg = {
+      pul: 'Ventana de **pulmón**: el parénquima (≈ −850 HU) queda gris oscuro, y los vasos, el nódulo y la zona en vidrio esmerilado se distinguen. A cambio, todo el mediastino queda casi blanco y sin detalle.',
+      med: 'Ventana de **mediastino**: separa grasa (≈ −100), corazón y músculo (≈ 40) y la aorta con contraste (≈ 170). El pulmón queda completamente negro: el nódulo sigue visible, pero el vidrio esmerilado desaparece.',
+      hue: 'Ventana de **hueso**: ancha y alta. Distingues la cortical (≈ 900) de la esponjosa (≈ 250) en la vértebra y las costillas; los tejidos blandos se ven todos parecidos.',
+      abd: 'Ventana de **abdomen**: muy parecida a la de mediastino, centrada en los tejidos blandos (≈ 40 HU). En este corte de tórax se comporta como la de mediastino.',
+      cus: `Con $W = ${st.W}$ cada nivel de gris abarca ${f2(st.W / 256, 1)} HU. ${st.W < 200 ? 'Una ventana tan estrecha da mucho contraste en un tramo corto y satura casi todo lo demás.' : st.W > 2000 ? 'Una ventana tan ancha muestra casi todo, pero diferencias de pocas decenas de HU se vuelven invisibles.' : 'Mueve el nivel para decidir qué tejido queda en el centro de la escala.'}`
+    }[st.p];
+    return { kv: [['Tramo visible', `${Math.round(lo)} a ${Math.round(hi)} HU`], ['HU por nivel de gris', f2(st.W / 256, 1)], ['Píxeles negros (bajo la ventana)', f2(100 * neg / N, 1) + ' %'], ['Píxeles blancos (sobre la ventana)', f2(100 * pos / N, 1) + ' %']], iris: msg, mood: st.p === 'cus' ? 'pensando' : 'feliz' };
+  },
+  reto: ['¿Con qué ventana distingues la zona en vidrio esmerilado del pulmón izquierdo? ¿Por qué desaparece en la de mediastino?', 'Elige $W$ y $L$ para que la grasa (−100) y el músculo (+45) tengan la mayor diferencia de gris posible sin saturar ninguno.', 'Si un estudio guarda valores con RescaleSlope = 1 y RescaleIntercept = −1024, ¿qué HU corresponde a un valor almacenado de 1064?'],
+  refs: [['L1', 0], ['0201', 17], ['0201', 19]]
+});
+
+/* ---- U2 · Operaciones puntuales e histograma ---- */
+function u2src(kind) {
+  return lmemo('u2' + kind, () => {
+    const p = phantom(192), o = IM(192), r = mkRng(3);
+    for (let k = 0; k < o.d.length; k++) {
+      const v = p.d[k], tex = 0.035 * gaussR(r);
+      o.d[k] = clamp(kind === 'osc' ? 0.55 * Math.pow(v, 2.2) + 0.02 + tex * 0.5 : kind === 'lav' ? 0.42 + 0.22 * v + tex * 0.6 : v * 0.9 + 0.05 + tex * 0.6);
+    }
+    return o;
+  });
+}
+const U2IMG = [['osc', 'Oscura'], ['lav', 'Lavada (poco contraste)'], ['nor', 'Normal']];
+const TFN = {
+  id: ['Identidad', () => r => r],
+  neg: ['Negativo', () => r => 1 - r],
+  log: ['Logarítmica', () => r => Math.log(1 + 255 * r) / Math.log(256)],
+  gam: ['Potencia (gamma)', st => r => Math.pow(r, st.g)],
+  pw: ['Por tramos', st => r => { const { r1, s1, r2, s2 } = st; if (r <= r1) return r1 > 0 ? s1 * r / r1 : s1; if (r <= r2) return r2 > r1 ? s1 + (s2 - s1) * (r - r1) / (r2 - r1) : s2; return r2 < 1 ? s2 + (1 - s2) * (r - r2) / (1 - r2) : s2; }],
+  thr: ['Umbral', st => r => r >= st.r1 ? 1 : 0]
+};
+LAB({
+  id: 'puntual', u: 2, t: 'Transformaciones de intensidad',
+  learn: 'que toda operación puntual es una **curva** $s = T(r)$ y que su **pendiente** decide dónde se gana y dónde se pierde contraste.',
+  intro: 'Una operación puntual cambia cada píxel usando **sólo su propio valor**: $s = T(r)$.\n- **Negativo**: $s = 1 - r$ (invierte, no cambia el contraste).\n- **Logarítmica**: $s = c\\log(1 + r)$: expande los oscuros, comprime los claros.\n- **Potencia (gamma)**: $s = c\\, r^{\\gamma}$. Con $\\gamma<1$ se aclara la imagen; con $\\gamma>1$, se oscurece.\n- **Por tramos**: rectas que unen $(r_1,s_1)$ y $(r_2,s_2)$; el caso extremo $r_1=r_2$, $s_1=0$, $s_2=1$ es un **umbral**.\n\nDonde la curva tiene **pendiente mayor que 1**, valores cercanos se separan (más contraste); donde es **menor que 1**, se juntan.',
+  ui: [
+    { k: 'im', t: 'Imagen', o: U2IMG, v: 'osc' },
+    { k: 'T', t: 'Transformación', o: Object.entries(TFN).map(([k, v]) => [k, v[0]]), v: 'gam' },
+    { k: 'g', t: 'Exponente $\\gamma$', r: [0.1, 5, 0.05], v: 0.5, f: v => f2(v, 2), show: st => st.T === 'gam' },
+    { k: 'r1', t: '$r_1$', r: [0, 1, 0.01], v: 0.2, f: v => f2(v, 2), show: st => st.T === 'pw' || st.T === 'thr' },
+    { k: 's1', t: '$s_1$', r: [0, 1, 0.01], v: 0.05, f: v => f2(v, 2), show: st => st.T === 'pw' },
+    { k: 'r2', t: '$r_2$', r: [0, 1, 0.01], v: 0.5, f: v => f2(v, 2), show: st => st.T === 'pw', on: st => { if (st.r2 < st.r1) st.r2 = st.r1; } },
+    { k: 's2', t: '$s_2$', r: [0, 1, 0.01], v: 0.95, f: v => f2(v, 2), show: st => st.T === 'pw' }
+  ],
+  views: [{ k: 'a', t: 'Entrada $r$', c: '' }, { k: 'b', t: 'Salida $s = T(r)$', c: '' }, { k: 'p', t: 'Curva $T(r)$ sobre el histograma de entrada', plot: 1, c: 'Línea rosada: la curva. Discontinua: identidad. Barras: dónde están los píxeles.' }, { k: 'q', t: 'Histograma de salida', plot: 1, c: '' }],
+  run(st, V) {
+    const a = u2src(st.im), T = TFN[st.T][1](st), b = IM(a.w);
+    for (let k = 0; k < a.d.length; k++) b.d[k] = clamp(T(a.d[k]));
+    V.img('a', a); V.img('b', b);
+    const hA = histo(a.d, 64), hB = histo(b.d, 64), mA = Math.max(...hA), mB = Math.max(...hB);
+    const xs = Array.from({ length: 101 }, (_, i) => i / 100);
+    V.plot('p', { x: [0, 1], y: [0, 1], series: [{ ys: Array.from(hA, v => v / mA), bars: 1, c: CSSV('--lav2') || '#D9C8FF' }, { xs: [0, 1], ys: [0, 1], c: CSSV('--muted'), w: 1, dash: [4, 4] }, { xs, ys: xs.map(x => clamp(T(x))), c: CSSV('--mag') || '#FF3DB4', w: 2.5 }], xl: 'r', yl: 's' });
+    V.plot('q', { x: [0, 1], y: [0, 1], series: [{ ys: Array.from(hB, v => v / mB), bars: 1, c: CSSV('--pur') }], xl: 's' });
+    const sl = r => (clamp(T(Math.min(1, r + 0.01))) - clamp(T(Math.max(0, r - 0.01)))) / 0.02;
+    const sa = stats(a.d), sb = stats(b.d), m = sa.mean, gm = sl(m);
+    let iris = `En el valor medio de la entrada ($r\\approx${f2(m, 2)}$) la pendiente vale **${f2(gm, 2)}**: ${gm > 1.05 ? 'ahí la curva **expande** las diferencias, por eso el contraste sube en esa zona' : gm < 0.95 ? 'ahí la curva **comprime** las diferencias: esa zona pierde contraste' : 'casi no cambia el contraste en esa zona'}.`;
+    if (st.T === 'neg') iris = 'El negativo invierte la escala (pendiente −1 en todas partes): no gana ni pierde contraste, sólo cambia qué se ve claro. Es útil para ver detalles blancos sobre fondo oscuro, como en una mamografía.';
+    if (st.T === 'thr') iris = `El umbral es el caso extremo de la curva por tramos: pendiente infinita en $r_1 = ${f2(st.r1, 2)}$ y cero en todo el resto. Separa en dos clases y descarta todo lo demás. Elegir ese valor automáticamente es lo que hará Otsu en U6.`;
+    if (st.T === 'gam' && st.im === 'osc' && st.g < 1) iris += ' Con $\\gamma<1$ la curva sube rápido al comienzo: **expande las sombras**, justo donde está casi todo el histograma de esta imagen oscura.';
+    if (st.T === 'gam' && st.g > 1) iris += ' Con $\\gamma>1$ la curva es plana al comienzo: los oscuros se **comprimen** y los claros se expanden.';
+    if (st.T === 'id') iris = 'La identidad no cambia nada (pendiente 1 en todas partes). Elige otra curva y mira cómo se deforma el histograma de salida.';
+    return { kv: [['Pendiente en $r=0{,}2$ / $0{,}5$ / $0{,}8$', `${f2(sl(0.2), 2)} / ${f2(sl(0.5), 2)} / ${f2(sl(0.8), 2)}`], ['Desviación estándar entrada → salida', `${f2(sa.sd, 3)} → ${f2(sb.sd, 3)}`], ['Rango usado a la salida', `${f2(sb.min, 2)} a ${f2(sb.max, 2)}`]], iris, mood: st.T === 'id' ? 'pensando' : 'feliz' };
+  },
+  reto: ['Con la imagen oscura, ¿qué $\\gamma$ deja la desviación estándar de salida más alta?', 'Arma con la curva por tramos un estiramiento que use toda la escala para la imagen lavada. ¿Qué $r_1$ y $r_2$ elegiste y por qué?', '¿Por qué el negativo no cambia la desviación estándar?'],
+  refs: [['0301', 2], ['0301', 4], ['0301', 5], ['0301', 6], ['0301', 8]]
+});
+
+LAB({
+  id: 'ecualiza', u: 2, t: 'Ecualización del histograma',
+  learn: 'que la ecualización usa como curva la **función de distribución acumulada** y por qué el resultado sólo es plano "en promedio".',
+  intro: 'La ecualización usa como transformación la **distribución empírica acumulada**:\n$$s_k = (L-1)\\sum_{j=0}^{k} p(r_j) = (L-1)\\sum_{j=0}^{k}\\frac{n_j}{N}$$\n- $n_j$: píxeles con nivel $r_j$; $N$: total de píxeles; $L$: número de niveles.\n- La pendiente de la curva es $(L-1)\\,p(r)$: los niveles **más frecuentes** se separan más y los poco frecuentes se juntan.\n- Como un nivel no se puede partir, el histograma de salida no queda exactamente plano: algunos niveles se **fusionan** y otros quedan vacíos.',
+  ui: [
+    { k: 'im', t: 'Imagen', o: U2IMG, v: 'lav' },
+    { k: 'L', t: 'Número de niveles $L$', o: [[8, '8'], [16, '16'], [64, '64'], [256, '256']], v: 256 }
+  ],
+  views: [{ k: 'a', t: 'Entrada', c: '' }, { k: 'b', t: 'Ecualizada', c: '' }, { k: 'p', t: 'Histograma de entrada y curva acumulada', plot: 1, c: 'La curva rosada es $T(r)$: la acumulada escalada a $[0, L-1]$.' }, { k: 'q', t: 'Histograma ecualizado', plot: 1, c: '' }],
+  run(st, V) {
+    const a = u2src(st.im), L = +st.L, N = a.d.length, n = new Float64Array(L), q = new Uint16Array(N);
+    for (let k = 0; k < N; k++) { q[k] = Math.round(a.d[k] * (L - 1)); n[q[k]]++; }
+    const cdf = new Float64Array(L); let acc = 0; for (let i = 0; i < L; i++) { acc += n[i] / N; cdf[i] = acc; }
+    const sk = Array.from(cdf, c => Math.round((L - 1) * c)), b = IM(a.w), inQ = IM(a.w), m = new Float64Array(L);
+    for (let k = 0; k < N; k++) { b.d[k] = sk[q[k]] / (L - 1); inQ.d[k] = q[k] / (L - 1); m[sk[q[k]]]++; }
+    V.img('a', inQ); V.img('b', b);
+    const bars = L > 64 ? 64 : L, hA = histo(inQ.d, bars), hB = histo(b.d, bars), mA = Math.max(...hA), mB = Math.max(...hB);
+    V.plot('p', { x: [0, 1], y: [0, 1], series: [{ ys: Array.from(hA, v => v / mA), bars: 1, c: CSSV('--lav2') || '#D9C8FF' }, { xs: Array.from(cdf, (_, i) => i / (L - 1)), ys: Array.from(cdf), c: CSSV('--mag') || '#FF3DB4', w: 2.5 }], xl: 'r (normalizado)' });
+    V.plot('q', { x: [0, 1], y: [0, 1], series: [{ ys: Array.from(hB, v => v / mB), bars: 1, c: CSSV('--pur') }], xl: 's (normalizado)' });
+    const usedIn = n.filter(v => v > 0).length, usedOut = m.filter(v => v > 0).length, sa = stats(inQ.d), sb = stats(b.d);
+    let html = '';
+    if (L <= 16) {
+      html = `<div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de la ecualización"><table class="mtab"><thead><tr><th>$r_k$</th><th>$n_k$</th><th>$p(r_k)$</th><th>acumulada</th><th>$s_k=(L-1)\\cdot$acum.</th><th>redondeado</th></tr></thead><tbody>${Array.from(n, (v, i) => `<tr${v ? '' : ' class="dim"'}><td>${i}</td><td>${v}</td><td>${f2(v / N, 3)}</td><td>${f2(cdf[i], 3)}</td><td>${f2((L - 1) * cdf[i], 2)}</td><td><b>${sk[i]}</b></td></tr>`).join('')}</tbody></table></div>`;
+      html = html.replace(/\$([^$]+)\$/g, (_, t) => tex(t));
+    }
+    const iris = L <= 16
+      ? `Con $L=${L}$ puedes seguir la tabla como en el ejercicio de la guía: cada $s_k$ es la **acumulada** multiplicada por $L-1$ y redondeada. Fíjate en los niveles que reciben el mismo $s_k$: se **fusionaron**. Por eso de ${usedIn} niveles usados a la entrada quedan ${usedOut} a la salida.`
+      : `La curva rosada sube rápido justo donde se concentra el histograma: ahí la pendiente $(L-1)p(r)$ es grande y esos niveles se **separan**. El resultado ocupa toda la escala (desviación ${f2(sa.sd, 3)} → ${f2(sb.sd, 3)}), pero el histograma no queda plano: pasa de ${usedIn} a ${usedOut} niveles usados.`;
+    return { kv: [['Niveles usados (entrada → salida)', `${usedIn} → ${usedOut}`], ['Desviación estándar', `${f2(sa.sd, 3)} → ${f2(sb.sd, 3)}`], ['Media', `${f2(sa.mean, 3)} → ${f2(sb.mean, 3)}`]], iris, html, mood: L <= 16 ? 'pensando' : 'feliz' };
+  },
+  reto: ['Con $L=8$, ¿qué niveles de entrada terminan en el mismo nivel de salida? ¿Por qué no se pueden separar?', 'Ecualiza la imagen normal: ¿mejora o empeora el fondo negro? Relaciónalo con la pendiente $(L-1)p(r)$.', '¿Por qué ecualizar dos estudios del mismo paciente no garantiza que queden comparables? (pista: especificación de histograma).'],
+  refs: [['0302', 7], ['0302', 8], ['0302', 10], ['0302', 12]]
+});
+
+/* ---- U3 · Filtrado espacial ---- */
+const PATCH = [
+  [10, 10, 10, 10, 80, 80, 80, 80], [10, 10, 10, 10, 80, 80, 80, 80], [10, 10, 10, 10, 80, 80, 80, 80], [10, 10, 90, 10, 80, 80, 80, 80],
+  [10, 10, 10, 10, 80, 80, 80, 80], [10, 10, 10, 10, 80, 80, 80, 80], [40, 40, 40, 40, 40, 40, 40, 40], [40, 40, 40, 40, 40, 40, 40, 40]];
+const KPRE = {
+  box: ['Promedio', [1, 1, 1, 1, 1, 1, 1, 1, 1], 9], gau: ['Gaussiano', [1, 2, 1, 2, 4, 2, 1, 2, 1], 16], lap: ['Laplaciano', [0, 1, 0, 1, -4, 1, 0, 1, 0], 1],
+  sx: ['Sobel $x$', [-1, 0, 1, -2, 0, 2, -1, 0, 1], 1], sy: ['Sobel $y$', [-1, -2, -1, 0, 0, 0, 1, 2, 1], 1], agu: ['Agudizado', [0, -1, 0, -1, 5, -1, 0, -1, 0], 1]
+};
+LAB({
+  id: 'conv', u: 3, t: 'Convolución paso a paso',
+  learn: 'qué calcula exactamente una máscara de 3 × 3 sobre cada píxel, con los números a la vista, y por qué la **suma de los coeficientes** decide si el filtro suaviza o detecta cambios.',
+  intro: 'Para cada píxel se multiplica su vecindad de 3 × 3 por la máscara $w$ y se suman los 9 productos. En la lámina del curso:\n$$\\hat g(x,y)=\\sum_{s=-1}^{1}\\sum_{t=-1}^{1} w(s,t)\\,f(x+s,\\,y+t)$$\n- Así escrita, la máscara recorre la vecindad **sin girarse** (en procesamiento de señales a esto se le llama *correlación*). La convolución en sentido estricto usa $f(x-s,\\,y-t)$: equivale a **girar la máscara 180°**. Para máscaras simétricas (promedio, gaussiano, laplaciano) da lo mismo; con Sobel cambia el **signo**.\n- **Bordes de la imagen**: hay que inventar los vecinos que faltan (ceros, réplica o reflejo).\n- Si $\\sum w = 1$, una zona plana queda igual (conserva el brillo). Si $\\sum w = 0$, una zona plana da **0**: el filtro sólo responde a cambios.',
+  ui: [
+    { k: 'p', t: 'Máscara', o: Object.entries(KPRE).map(([k, v]) => [k, v[0]]).concat([['cus', 'Personalizada']]), v: 'box', on: st => { const k = KPRE[st.p]; if (k) { st.K = k[1].slice(); st.dv = k[2]; } } },
+    { k: 'm', t: 'Recorrido de la máscara', o: [['lam', 'Como en la lámina'], ['flip', 'Girada 180°']], v: 'lam' },
+    { k: 'bd', t: 'Borde de la imagen', o: [['zero', 'Ceros'], ['rep', 'Réplica'], ['ref', 'Reflejo']], v: 'zero' },
+    { note: 'Toca un número de la matriz de salida para ver su cálculo. Puedes editar la máscara.' }
+  ],
+  views: [{ k: 'a', t: 'La misma máscara sobre el fantoma', c: '' }],
+  init(st) { st.K = KPRE.box[1].slice(); st.dv = 9; st.sel = [4, 3]; },
+  xclick(st, t) { const c = t.closest('[data-cell]'); if (!c) return false; st.sel = c.dataset.cell.split(',').map(Number); },
+  xinput(st, t) { const i = t.dataset.k; if (i == null) return false; st.K[+i] = +t.value || 0; if (t.dataset.dv != null) st.dv = Math.max(1, +t.value || 1); st.p = 'cus'; },
+  run(st, V) {
+    const W = st.K.map(v => v / st.dv), flip = st.m === 'flip', F = IM(8, 8, new Float32Array(PATCH.flat()));
+    const G = conv(F, W, 3, 3, st.bd, flip);
+    const ph = phantom(128), out = conv(ph, W, 3, 3, 'rep', flip), so = stats(out.d);
+    const sum = W.reduce((a, b) => a + b, 0), signed = so.min < -0.02;
+    V.img('a', out, signed ? -Math.max(Math.abs(so.min), so.max) : 0, signed ? Math.max(Math.abs(so.min), so.max) : Math.max(1, so.max), signed ? { cmap: 'div' } : {});
+    V.cap('a', signed ? 'Valores con signo: azul negativo, blanco cero, rojo positivo.' : 'Escala de grises normal.');
+    const [si, sj] = st.sel, terms = [];
+    let total = 0;
+    for (let t = -1; t <= 1; t++) for (let u = -1; u <= 1; u++) {
+      const wk = flip ? W[(1 - t) * 3 + (1 - u)] : W[(t + 1) * 3 + (u + 1)], fv = px(F, si + u, sj + t, st.bd);
+      total += wk * fv; terms.push(`${f2(wk, wk % 1 ? 3 : 0)}\\cdot${f2(fv, 0)}`);
+    }
+    const nb = (i, j) => Math.abs(i - si) <= 1 && Math.abs(j - sj) <= 1;
+    const mat = (M, fn, cls, click) => `<table class="mtab mat ${cls}"><tbody>${M.map((row, j) => `<tr>${row.map((v, i) => `<td${click ? ` data-cell="${i},${j}" tabindex="0"` : ''} class="${fn(i, j)}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const outM = Array.from({ length: 8 }, (_, j) => Array.from({ length: 8 }, (_, i) => f2(G.d[j * 8 + i], Math.abs(G.d[j * 8 + i]) % 1 > 0.01 ? 1 : 0)));
+    const kin = `<table class="mtab ker"><tbody>${[0, 1, 2].map(j => `<tr>${[0, 1, 2].map(i => `<td><input type="number" step="1" value="${st.K[j * 3 + i]}" data-k="${j * 3 + i}" aria-label="Coeficiente fila ${j + 1} columna ${i + 1}"></td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">÷ <input type="number" min="1" step="1" value="${st.dv}" data-k="-1" data-dv="1" class="dvin" aria-label="Divisor de la máscara"></p>`;
+    const html = `<div class="convgrid"><div><p class="lbl">Entrada $f$ (8 × 8)</p>${mat(PATCH, (i, j) => nb(i, j) ? 'hl' : '', 'in')}</div><div><p class="lbl">Máscara $w$</p>${kin}</div><div><p class="lbl">Salida $g$ (toca un valor)</p>${mat(outM, (i, j) => i === si && j === sj ? 'sel' : '', 'out', 1)}</div></div>
+      <p class="calc">$g(${si},${sj}) = ${terms.join(' + ')} = \\mathbf{${f2(total, 2)}}$</p>`;
+    const htmlK = html.replace(/\$([^$]+)\$/g, (_, t) => tex(t));
+    let iris;
+    if (Math.abs(sum - 1) < 1e-6) iris = `La suma de coeficientes es **1**: en la zona plana de la izquierda (todo 10) la salida sigue siendo 10. El filtro **promedia**: el borde entre 10 y 80 se vuelve una rampa y el punto aislado de 90 se diluye entre sus vecinos.`;
+    else if (Math.abs(sum) < 1e-6) iris = `La suma de coeficientes es **0**: en las zonas planas la salida vale 0 y sólo responde donde la intensidad **cambia**. ${st.p === 'lap' ? 'El laplaciano reacciona fuerte al punto aislado de 90 (en la lámina de detección de puntos se usa justo esto) y da una respuesta positiva y otra negativa a cada lado del borde.' : 'Sobel da un valor grande en el borde; el **signo** indica hacia dónde crece la intensidad. Cambia a correlación y mira cómo se invierte.'}`;
+    else iris = `La suma de coeficientes es **${f2(sum, 2)}**: una zona plana de valor $c$ sale como ${f2(sum, 2)}·$c$. ${sum > 1 ? 'El filtro conserva la imagen y le suma detalle (agudizado), pero también amplifica el ruido.' : 'Cambia el brillo medio de la imagen.'}`;
+    return { kv: [['Suma de coeficientes $\\sum w$', f2(sum, 3)], ['Borde', { zero: 'ceros', rep: 'réplica', ref: 'reflejo' }[st.bd]], ['Recorrido', flip ? 'máscara girada 180° (convolución estricta)' : 'como en la lámina, sin girar']], iris, html: htmlK, mood: Math.abs(sum) < 1e-6 ? 'sorpresa' : 'pensando' };
+  },
+  reto: ['Con Sobel $x$, calcula a mano $g$ en el píxel (3, 2) y compruébalo tocando la celda.', 'Con ceros en el borde, ¿por qué el promedio oscurece la primera columna? ¿Qué opción lo evita?', '¿Qué máscara da 0 en las zonas planas y un valor grande sólo en el punto aislado?'],
+  refs: [['04', 2], ['04', 3], ['04', 5], ['04', 11], ['04', 21]]
+});
+
+LAB({
+  id: 'filtros', u: 3, t: 'Filtros de suavizado y realce',
+  learn: 'qué filtro conviene para cada tipo de ruido y qué le pasa a un **borde** cuando suavizas o realzas, mirando su perfil de intensidad.',
+  intro: '- **Promedio** $k\\times k$ y **gaussiano** ($\\sigma$): promedios ponderados. Reducen ruido gaussiano, pero ensanchan los bordes.\n- **Mediana**: no es lineal; elige el valor central ordenado. Elimina el ruido **impulsivo** y respeta mejor los bordes.\n- **Agudizado con laplaciano**: $g = A\\,f - \\nabla^2 f$; con $A = 1$ es el agudizado estándar $g = 5f - [\\text{4 vecinos}]$.\n- **Máscara de desenfoque** (*unsharp masking*): $f_s = f - \\bar f$, con $\\bar f$ la imagen suavizada. Su generalización es el **high-boost**: $f_{hb} = A\\,f - \\bar f = (A-1)\\,f + f_s$, con $A \\ge 1$.\n- **Gradiente de Sobel**: magnitud del cambio, base de la detección de bordes.',
+  ui: [
+    { k: 'nz', t: 'Ruido', o: [['no', 'Ninguno'], ['g', 'Gaussiano'], ['sp', 'Sal y pimienta']], v: 'sp' },
+    { k: 'ns', t: 'Cantidad de ruido', r: [0.01, 0.2, 0.01], v: 0.06, f: v => f2(v, 2), show: st => st.nz !== 'no' },
+    { k: 'f', t: 'Filtro', o: [['box', 'Promedio'], ['gau', 'Gaussiano'], ['med', 'Mediana'], ['lap', 'Agudizado laplaciano'], ['uns', 'High-boost'], ['sob', 'Sobel']], v: 'med' },
+    { k: 'k', t: 'Tamaño de la ventana', r: [3, 9, 2], v: 3, f: v => `${v} × ${v}`, show: st => st.f === 'box' || st.f === 'med' },
+    { k: 's', t: '$\\sigma$ del gaussiano', r: [0.5, 4, 0.1], v: 1, f: v => f2(v, 1), show: st => st.f === 'gau' || st.f === 'uns' },
+    { k: 'A', t: 'Factor $A$', r: [1, 3, 0.05], v: 1, f: v => f2(v, 2), show: st => st.f === 'uns' || st.f === 'lap' }
+  ],
+  views: [{ k: 'a', t: 'Entrada', c: '' }, { k: 'b', t: 'Filtrada', c: '' }, { k: 'p', t: 'Perfil de la fila central', plot: 1, wide: 1, c: 'Gris: sin ruido. Lila: entrada. Rosado: filtrada. Mira cómo cambian las paredes del cráneo (bordes).' }],
+  run(st, V) {
+    const clean = phantom(128), r = mkRng(21), a = imCopy(clean);
+    if (st.nz === 'g') for (let k = 0; k < a.d.length; k++) a.d[k] += st.ns * gaussR(r);
+    if (st.nz === 'sp') for (let k = 0; k < a.d.length; k++) { const u = r(); if (u < st.ns / 2) a.d[k] = 0; else if (u < st.ns) a.d[k] = 1; }
+    let b;
+    if (st.f === 'box') b = boxBlur(a, st.k);
+    else if (st.f === 'gau') b = blur(a, st.s);
+    else if (st.f === 'med') b = medianF(a, st.k);
+    else if (st.f === 'lap') { const l = conv(a, [0, 1, 0, 1, -4, 1, 0, 1, 0], 3); b = IM(128); for (let k = 0; k < b.d.length; k++) b.d[k] = st.A * a.d[k] - l.d[k]; }
+    else if (st.f === 'uns') { const m = blur(a, st.s); b = IM(128); for (let k = 0; k < b.d.length; k++) b.d[k] = st.A * a.d[k] - m.d[k]; }
+    else { b = grad(a, 'sobel').m; const mx = stats(b.d).max || 1; for (let k = 0; k < b.d.length; k++) b.d[k] /= mx; }
+    V.img('a', a);
+    if (st.f === 'uns') { const sb = stats(b.d); V.img('b', b, sb.min, sb.max); V.cap('b', 'Escalada entre su mínimo y su máximo para poder verla.'); } else { V.img('b', b); V.cap('b', ''); }
+    const row = 64, xs = Array.from({ length: 128 }, (_, i) => i), pr = im => xs.map(i => im.d[row * 128 + i]);
+    V.plot('p', { x: [0, 127], y: [-0.2, 1.2], series: [{ xs, ys: pr(clean), c: '#9a93ad', w: 1.5 }, { xs, ys: pr(a), c: CSSV('--lav2') || '#D9C8FF', w: 1 }, { xs, ys: pr(b), c: CSSV('--mag') || '#FF3DB4', w: 2 }], xt: [0, 64, 127], xl: 'columna' });
+    const pin = psnr(clampIm(imCopy(a)), clean), pout = st.f === 'sob' ? NaN : psnr(clampIm(imCopy(b)), clean);
+    const tips = {
+      box: st.nz === 'sp' ? 'El promedio **no elimina** la sal y pimienta: reparte cada punto blanco o negro entre sus vecinos y quedan manchas grises. Prueba la mediana.' : 'El promedio baja el ruido, pero mira el perfil: los bordes del cráneo se vuelven **rampas** más anchas cuanto mayor es la ventana.',
+      gau: st.nz === 'sp' ? 'El gaussiano tampoco sirve para ruido impulsivo: diluye los puntos en manchas. Para ruido gaussiano es mejor que el promedio porque pesa más el centro y no deja artefactos cuadrados.' : `Con $\\sigma=${f2(st.s, 1)}$ el ruido baja y el borde se suaviza de forma gradual. Más $\\sigma$ = menos ruido pero bordes más anchos: es el compromiso de todo filtro lineal.`,
+      med: st.nz === 'sp' ? 'La **mediana** ordena la vecindad y toma el valor central: un píxel de sal o de pimienta casi nunca queda en el medio, así que desaparece. El borde del perfil queda casi tan abrupto como el original.' : 'La mediana también reduce el ruido gaussiano, aunque menos que el gaussiano, y conserva bien los bordes. Con ventanas grandes borra estructuras más pequeñas que la mitad de la ventana.',
+      lap: `Con $A=${f2(st.A, 2)}$: ${st.A < 1.01 ? 'es el agudizado laplaciano estándar, que marca cada borde con un sobrepaso a cada lado (mira el perfil)' : 'al sumar $(A-1)f$ vuelve parte de la imagen original y el efecto de agudizado pesa menos; con $A \\gg 1$ casi desaparece'}. También **amplifica el ruido**: por eso se suele suavizar antes.`,
+      uns: `High-boost con $A=${f2(st.A, 2)}$: $f_{hb} = (A-1)f + (f-\\bar f)$. ${st.A < 1.01 ? 'Con $A = 1$ queda sólo la máscara $f-\\bar f$: el detalle que el suavizado quitó (bordes y ruido), sin la imagen de fondo.' : 'Al subir $A$ vuelves a sumar la imagen original y los bordes quedan realzados sobre ella.'} El ruido también se realza.`,
+      sob: 'La magnitud del gradiente de Sobel es alta sólo en los bordes. Con ruido, aparecen muchos falsos bordes: en U6 verás por qué conviene suavizar antes de derivar.'
+    };
+    return { kv: [['PSNR de la entrada', isFinite(pin) ? f2(pin, 1) + ' dB' : '∞'], ['PSNR de la filtrada', isNaN(pout) ? '— (Sobel no es una restauración)' : isFinite(pout) ? f2(pout, 1) + ' dB' : '∞'], ['Ganancia en PSNR', isNaN(pout) || !isFinite(pin) ? '—' : (pout - pin >= 0 ? '+' : '') + f2(pout - pin, 1) + ' dB']], iris: tips[st.f], mood: !isNaN(pout) && pout - pin > 3 ? 'feliz' : 'pensando' };
+  },
+  reto: ['Con sal y pimienta al 10 %, compara la PSNR del promedio 3 × 3 y de la mediana 3 × 3. ¿Por qué tanta diferencia?', 'Con ruido gaussiano, ¿qué filtro gana: gaussiano con $\\sigma=1$ o mediana 3 × 3?', 'Con el high-boost, compara $A = 1$ y $A = 2$. ¿Qué parte de la fórmula $(A-1)f + f_s$ explica la diferencia?'],
+  refs: [['04', 5], ['04', 7], ['04', 14], ['04', 15], ['04', 16], ['04', 21]]
+});
+
 /* ================= router ================= */
 const VIEWS = { inicio: vInicio, estudio: vEstudio, entrenar: vEntrenar, interrogacion: vInterrogacion, simulacro: vSimulacro, infinito: vInfinito, panel: vPanel };
 function route(keep) {
@@ -2166,6 +2962,7 @@ function route(keep) {
   $$('.nav a').forEach(a => { if (a.getAttribute('href') === '#' + key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   VIEWS[key](arg);
   if (keep !== true) window.scrollTo(0, 0);
+  if (window.salaPush) salaPush(false, 2500);
 }
 window.addEventListener('hashchange', route);
 setInterval(() => {
@@ -2182,6 +2979,8 @@ setMotionIcon(); setSndIcon(); applyFz();
 let SFX_KO_AT = 0; const _ko = SFX.ko; SFX.ko = () => { SFX_KO_AT = Date.now(); _ko(); };
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType !== 1) continue; const r = n.matches('.result-stage') ? n : n.querySelector('.result-stage'); if (!r || r.dataset.sfx) continue; r.dataset.sfx = 1;
   if (r.classList.contains('win')) SFX.win(); else if (r.classList.contains('gameover') && Date.now() - SFX_KO_AT > 5000) SFX.ko(); } }).observe(APP, { childList: true, subtree: true });
+// enlace de invitación: ?sala=nombre deja lista la sala de estudio
+{ const qs = new URLSearchParams(location.search).get('sala'); if (qs) { const g = salaGrp(qs); if (g.length >= 3 && g !== S.prefs.salaG) { S.prefs.salaG = g; if (S.prefs.salaOn) S.prefs.salaOn = false; save(); setTimeout(() => toast(`Sala «${g}» lista: escribe tu apodo en Panel para entrar.`), 1200); } } }
 applyTheme(S.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 $('#logo').innerHTML = spr('voxi', 2) + '<span>PIM<b>·</b>QUEST</span>';
 tickClock();
