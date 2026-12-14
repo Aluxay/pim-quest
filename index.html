@@ -815,6 +815,7 @@ dialog.ficha .bigscore.fst{grid-template-columns:repeat(4,1fr);margin:14px 0}
 .emblist{margin:0;padding-left:22px}
 .emblist li{margin:3px 0}
 .emblist .sw{display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink);border-radius:2px;margin-right:6px}
+.tag.lvl{background:transparent;border-style:dashed;font-weight:500}
 
 </style>
 </head>
@@ -844,6 +845,7 @@ dialog.ficha .bigscore.fst{grid-template-columns:repeat(4,1fr);margin:14px 0}
 <script src="data/sprites_hd.js"></script>
 <script src="data/estudio-plus.js"></script>
 <script src="data/bank-extra.js"></script>
+<script src="data/bank-plus.js"></script>
 <script>
 {
 const P = window.PIM, GENS = window.GENS || [];
@@ -888,10 +890,16 @@ function short(s, n = 90) { s = stripMd(s).replace(/\$([^$]+)\$/g, '$1'); return
 /* ---------- banco ---------- */
 const XB = window.PIM_EXTRA || null;                 // preguntas del repositorio de ejercicios del profesor
 if (XB) P.decks.gx = XB.deck;
-const BANK = P.bank.concat(XB ? XB.bank : []).map(b => ({ ...b, kind: 'bank' }));
+const XB2 = window.PIM_BANK2 || null;                // banco ampliado: conceptos y definiciones con láminas verificadas
+if (XB2 && XB2.decks) Object.assign(P.decks, XB2.decks);
+const BANK = P.bank.concat(XB ? XB.bank : [], XB2 ? XB2.bank : []).map(b => ({ ...b, kind: 'bank' }));
+// nivel cognitivo de las preguntas del banco ampliado (campo lv)
+const LVN = ['', 'Definición', 'Comprensión', 'Interpretación matemática', 'Comparación', 'Aplicación biomédica', 'Limitaciones', 'Implementación'];
 const GITEMS = GENS.map(g => ({ id: g.id, u: g.u, c: 'cal', t: 'num', kind: 'gen', name: g.name, g }));
 const ITEMS = BANK.concat(GITEMS);
 const BYID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+function bankItems() { return BANK; }                // acceso para pruebas y consola (BANK es const de bloque)
+function pDecks() { return P.decks; }
 const STUDY = Object.fromEntries(P.study.map(s => [s.u, s]));
 const FIGS = [];
 P.study.forEach(s => s.figs.forEach(f => FIGS.push({ img: f[0], cap: f[1], deck: f[2], page: f[3], u: s.u })));
@@ -902,7 +910,8 @@ function inst(it) {
   if (q.t === 'mc') q.opts = shuffle(q.o.map((txt, i) => ({ txt, ok: i === 0 })));
   return q;
 }
-function pool(cfg) { return ITEMS.filter(x => cfg.cats.includes(x.c) && (!cfg.fmts || cfg.fmts.includes(x.t)) && cfg.units.includes(x.u)); }
+// enfoque: 'base' = sólo definiciones y comprensión (niveles 1–2 del banco ampliado)
+function pool(cfg) { return ITEMS.filter(x => cfg.cats.includes(x.c) && (!cfg.fmts || cfg.fmts.includes(x.t)) && cfg.units.includes(x.u) && (cfg.lvl !== 'base' || (x.lv && x.lv <= 2))); }
 function boxOf(id) { return (S.items[id] && S.items[id].b) || 0; }
 function pickItem(pl, avoid) {
   const cats = [...new Set(pl.map(x => x.c))];
@@ -1279,7 +1288,7 @@ function qView(host, q, o) {
   const locked = () => st.done || review;
 
   function head() {
-    return `<div class="qmeta"><span class="tag c-${q.c}">${CATS[q.c].n}</span><span class="tag">U${q.u} · ${esc(UNAME[q.u])}</span><span class="tag">${FMTS[q.t]}</span>${q.kind === 'gen' ? '<span class="tag n">números nuevos</span>' : ''}</div>
+    return `<div class="qmeta"><span class="tag c-${q.c}">${CATS[q.c].n}</span><span class="tag">U${q.u} · ${esc(UNAME[q.u])}</span><span class="tag">${FMTS[q.t]}</span>${q.kind === 'gen' ? '<span class="tag n">números nuevos</span>' : ''}${q.lv ? `<span class="tag lvl" title="Nivel cognitivo de la pregunta">${LVN[q.lv]}</span>` : ''}</div>
       <div class="qtext">${md(q.q)}</div>${q.code ? `<pre class="code" aria-label="Código">${hlPy(q.code)}</pre>` : ''}`;
   }
   function body() {
@@ -1497,6 +1506,7 @@ function bindSetup(root, key, cfg, rerender) {
     else if ('uweak' in d) cfg.units = focusTop(3).map(x => x.u).sort((a, b) => a - b);
     else if (d.diff) cfg.diff = d.diff;
     else if (d.limit != null) cfg.limit = +d.limit;
+    else if (d.lvl) cfg.lvl = d.lvl;
     else if (d.min) cfg.min = +d.min;
     else if (d.help != null) cfg.help = d.help === '1';
     else if (d.secs) cfg.secs = +d.secs;
@@ -1639,25 +1649,6 @@ function estudioNav(cur) {
   const gl = `<a class="folder" href="#estudio-glosario" ${cur === 'glosario' ? 'aria-current="page"' : ''}>${spr('book', 2)}<span class="fx">Atlas de conceptos · ${GLOS.length}</span></a>`
     + `<a class="folder" href="#estudio-lab" ${cur === 'lab' ? 'aria-current="page"' : ''}>${spr('bolt', 2)}<span class="fx">Laboratorio visual · ${LABS.length} simuladores</span></a>`;
   return gl + UNITS.map(x => { const r = unitStats(x); return `<a class="folder" href="#estudio-${x}" ${x === cur ? 'aria-current="page"' : ''}>${spr('folder', 2)}<span class="fx">U${x} · ${esc(UNAME[x])}<span class="pb" title="${Math.round(r.cover * 100)}% del banco visto"><i style="width:${Math.round(r.cover * 100)}%"></i></span></span></a>`; }).join('');
-}
-function vGlosario() {
-  const body = `<p class="note" style="margin-top:0">Toca un término subrayado en cualquier unidad para ver su definición sin salir. Aquí están todos juntos.</p>
-    <input type="search" id="glq" class="glq" placeholder="Busca: k-means, gaussiano, Dice, softmax…" autocomplete="off" aria-label="Buscar en el glosario">
-    <div class="chips" id="glu" style="margin:10px 0"><button type="button" class="chip" data-gu="0" aria-pressed="true">Todas</button>${UNITS.map(x => `<button type="button" class="chip" data-gu="${x}" aria-pressed="false">U${x}</button>`).join('')}</div>
-    <p class="note" id="glcount"></p><div id="gllist" class="gllist"></div>`;
-  APP.innerHTML = `<div class="grid two">${win('unidades/', 't', `<nav class="folders" aria-label="Unidades">${estudioNav('glosario')}</nav>`, '', '')}${win('glosario.txt', 'p', body)}</div>`;
-  let fu = 0;
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s\-_.·()']/g, '');
-  const draw = () => {
-    const q = norm($('#glq').value.trim());
-    const rank = g => { if (!q) return 0; const n = [g.t, ...(g.a || [])].map(norm); return n.some(x => x === q) ? 3 : n.some(x => x.startsWith(q)) ? 2 : n.some(x => x.includes(q)) ? 1 : norm(g.d).includes(q) ? 0.5 : 0; };
-    const list = GLOS.filter(g => (!fu || g.u.includes(fu))).map(g => [g, rank(g)]).filter(([g, r]) => !q || r > 0).sort((a, b) => b[1] - a[1]).map(([g]) => g);
-    $('#glcount').textContent = `${list.length} término${list.length === 1 ? '' : 's'}`;
-    $('#gllist').innerHTML = list.map(g => `<div class="gterm"><div class="gh"><b>${esc(g.t)}</b>${g.a && g.a.length ? ` <span class="ga">· ${esc(g.a.join(' · '))}</span>` : ''}<span class="gus">${g.u.map(x => `<a href="#estudio-${x}">U${x}</a>`).join('')}</span></div><p>${mdi(g.d)}</p>${g.e ? `<p class="ge"><b>Ejemplo:</b> ${mdi(g.e)}</p>` : ''}</div>`).join('') || '<p class="muted">No hay términos con esa búsqueda.</p>';
-  };
-  $('#glq').oninput = draw;
-  $('#glu').onclick = e => { const t = e.target.closest('[data-gu]'); if (!t) return; fu = +t.dataset.gu; $$('#glu .chip').forEach(c => c.setAttribute('aria-pressed', c === t)); draw(); };
-  draw();
 }
 
 function vEstudio(arg) {
@@ -1878,7 +1869,8 @@ function vEntrenar() {
     ${secCats(cfg, 1)}${secFmts(cfg, 2)}${secUnits(cfg, 3)}
     <div class="step"><h3>4 · Dificultad</h3><div class="tiles diffs">${Object.entries(DIFF).map(([k, d]) => `<button type="button" class="tile" data-diff="${k}" aria-pressed="${cfg.diff === k}"><span class="tt">${d.n}<span>${d.lives === Infinity ? spr('heart', 2) + '∞' : spr('heart', 2) + '×' + d.lives}</span></span><small>${d.d}</small></button>`).join('')}</div><p class="note">La retroalimentación se muestra siempre, aciertes o no, con la lámina de la que sale.</p></div>
     <div class="step"><h3>5 · Opciones</h3><label class="switch"><input type="checkbox" data-sw="produce" ${cfg.produce ? 'checked' : ''}> Producir antes de ver alternativas (recomendado)</label>
-      <div class="chips" style="margin-top:12px"><span class="note" style="align-self:center">Largo:</span>${[[0, 'Sin límite'], [10, '10 preguntas'], [20, '20 preguntas']].map(([v, l]) => `<button type="button" class="chip" data-limit="${v}" aria-pressed="${cfg.limit === v}">${l}</button>`).join('')}</div></div>
+      <div class="chips" style="margin-top:12px"><span class="note" style="align-self:center">Largo:</span>${[[0, 'Sin límite'], [10, '10 preguntas'], [20, '20 preguntas']].map(([v, l]) => `<button type="button" class="chip" data-limit="${v}" aria-pressed="${cfg.limit === v}">${l}</button>`).join('')}</div>
+      <div class="chips" style="margin-top:8px"><span class="note" style="align-self:center">Enfoque:</span>${[['all', 'Todo el banco'], ['base', 'Sólo definiciones y comprensión']].map(([v, l]) => `<button type="button" class="chip" data-lvl="${v}" aria-pressed="${(cfg.lvl || 'all') === v}">${l}</button>`).join('')}</div></div>
     <div class="row"><span class="poolinfo">${pl.length ? `${pl.length} disponibles · ${cnt('con')} concepto · ${cnt('cal')} cálculo${ng ? ` (${ng} con números nuevos)` : ''} · ${cnt('cod')} código` : 'Ninguna pregunta con esta combinación'}</span><span class="sp" style="flex:1"></span><button type="button" class="btn p big" id="go" ${pl.length ? '' : 'disabled'}>▶ Jugar</button></div>
   </div>`)}</div>`;
   const root = $('.setup');
@@ -2317,6 +2309,18 @@ function salaHTML() {
     ${!on ? '<p class="note">Para aparecer en el marcador, escribe tu apodo en la ventana <b>compañeros.exe</b> (arriba).</p>' : `<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn sm t" data-salasync>Enviar mi avance ahora</button><span id="salamsg" class="note" role="status"></span></div>`}
     ${codes}`;
 }
+// calidad del banco calculada en vivo (incluye el banco ampliado)
+function bankReport() {
+  const vis = s => String(s).replace(/\\[a-zA-Z]+|[{}$`*_^]/g, '').length;
+  const r = { total: BANK.length, por_categoria: { con: 0, cal: 0, cod: 0 }, plus: 0, lv: [0, 0, 0, 0, 0, 0, 0, 0] };
+  BANK.forEach(q => { r.por_categoria[q.c] = (r.por_categoria[q.c] || 0) + 1; if (q.lv) { r.plus++; r.lv[q.lv]++; } });
+  const mc = BANK.filter(q => q.t === 'mc' && q.o && q.o.length > 1); let longest = 0, ratio = 0;
+  mc.forEach(q => { const c = vis(q.o[0]), d = q.o.slice(1).map(vis); if (c > Math.max(...d)) longest++; ratio += c / (d.reduce((a, b) => a + b, 0) / d.length); });
+  r.mc_correcta_mas_larga_pct = mc.length ? 100 * longest / mc.length : 0;
+  r.mc_largo_correcta_vs_media_distractores = mc.length ? ratio / mc.length : 1;
+  const vf = BANK.filter(q => q.t === 'vf'); r.vf_verdaderas_pct = vf.length ? 100 * vf.filter(q => q.a).length / vf.length : 0;
+  return r;
+}
 function vPanel() {
   const top = focusTop(3);
   const cls = a => a == null ? 'h0' : a < 0.5 ? 'h1' : a < 0.7 ? 'h2' : a < 0.85 ? 'h3' : 'h4';
@@ -2326,7 +2330,7 @@ function vPanel() {
   const bcol = ['var(--empty)', 'var(--red)', 'var(--yel)', 'var(--gre)'];
   const errs = Object.entries(S.errs).sort((a, b) => b[1] - a[1]).slice(0, 8), emax = errs.length ? errs[0][1] : 1;
   const sims = S.sims.slice(-12);
-  const rep = P.report;
+  const rep = bankReport();
   APP.innerHTML = `<div class="grid dash">
     ${win('compañeros.exe — estudia en grupo', 't', presHTML(), 's12', 'wb', 'pres')}
     ${win('foco.sys — estudia esto ahora', 'm', `<div class="dialog mini"><div class="dbust">${animCanvas((S.days[today()] || 0) ? 'retrato_confiada' : 'retrato_dormida', 2)}</div><p class="dtext">${(S.days[today()] || 0) ? `Hoy llevas ${S.days[today()]} ${plural(S.days[today()], 'respuesta', 'respuestas')}. Sigue con estas:` : 'Hoy todavía no practicamos… ¡despiértame con una ronda!'}</p></div>` + top.map((x, i) => `<div class="focusitem"><span class="rk">${i + 1}</span><span class="tx"><b>U${x.u} · ${esc(UNAME[x.u])}</b><small>${reason(x)}</small></span><span class="row" style="gap:6px"><a class="btn sm w" href="#estudio-${x.u}">Repasar</a><button type="button" class="btn sm p" data-train="${x.u}">Entrenar</button></span></div>`).join(''), 's5')}
@@ -2336,7 +2340,7 @@ function vPanel() {
     ${win('errores_frecuentes.log', 'o', errs.length ? errs.map(([e, n]) => `<div class="hbar"><span class="lb3">${md(e)}</span><span class="tr"><i style="width:${100 * n / emax}%"></i></span><b>${n}</b></div>`).join('') : '<p>Aún no hay errores típicos registrados.</p>', 's6')}
     ${win('historial.hist', 'g', `<h3 style="margin-top:0">Simulacros</h3>${sims.length ? `<div class="bars">${sims.map(s => `<div title="${new Date(s.d).toLocaleString('es-CL')} · ${s.min} min · ${s.pct}%"><span>${fmt(s.nota, 1)}</span><i class="${s.nota >= 4 ? 'pass' : ''}" style="height:${Math.max(6, (s.nota - 1) / 6 * 100)}%"></i></div>`).join('')}</div><p class="note">Últimos ${sims.length}: nota de 1 a 7 (verde = sobre 4,0).</p>` : '<p>Sin simulacros todavía.</p>'}
       <h3>Interrogaciones</h3>${S.oral.length ? `<ul class="list">${S.oral.slice(-5).reverse().map(o => `<li><span class="st ${o.pct >= 60 ? 'ok' : 'no'}">${o.pct}%</span><span class="q">${new Date(o.d).toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' })} · nota ${fmt(nota(o.pct), 1)} · U${o.items.map(i => i.u).join(', U')}</span></li>`).join('')}</ul>` : '<p>Sin rondas todavía.</p>'}`, 's6')}
-    ${win('calidad_del_banco.txt', 'p', `<p>${rep.total} preguntas fijas (${rep.por_categoria.con} concepto · ${rep.por_categoria.cal} cálculo · ${rep.por_categoria.cod} código) + ${GENS.length} generadores de cálculo con números nuevos.</p><p><b>Control de sesgo por largo:</b> la alternativa correcta es la más larga en el ${fmt(rep.mc_correcta_mas_larga_pct, 1)}% de las preguntas (el azar con 4 opciones da 25%); largo medio de la correcta / distractores = ${fmt(rep.mc_largo_correcta_vs_media_distractores, 2)}. Verdaderas en V/F: ${fmt(rep.vf_verdaderas_pct, 1)}%.</p><p class="note">Fuentes: láminas, guías, pauta de la Prueba 1 y enunciados de los labs en <a href="${BASE}" target="_blank" rel="noopener">aavelozb.github.io/bme423</a>.</p>`, 's6')}
+    ${win('calidad_del_banco.txt', 'p', `<p>${rep.total} preguntas fijas (${rep.por_categoria.con} concepto · ${rep.por_categoria.cal} cálculo · ${rep.por_categoria.cod} código) + ${GENS.length} generadores de cálculo con números nuevos. De ellas, ${rep.plus} son del banco ampliado, cada una con su lámina verificada y su nivel: ${rep.lv.map((n, i) => i ? `${LVN[i].toLowerCase()} ${n}` : '').filter(Boolean).join(' · ')}.</p><p><b>Control de sesgo por largo:</b> la alternativa correcta es la más larga en el ${fmt(rep.mc_correcta_mas_larga_pct, 1)}% de las preguntas (el azar con 4 opciones da 25%); largo medio de la correcta / distractores = ${fmt(rep.mc_largo_correcta_vs_media_distractores, 2)}. Verdaderas en V/F: ${fmt(rep.vf_verdaderas_pct, 1)}%.</p><p class="note">Fuentes: láminas, guías, pauta de la Prueba 1 y enunciados de los labs en <a href="${BASE}" target="_blank" rel="noopener">aavelozb.github.io/bme423</a>.</p>`, 's6')}
     ${win('sala.exe — marcador del grupo', 'm', salaHTML(), 's7', 'wb', 'sala')}
     ${win('respaldo.json', 'y', `<p>Tu progreso se guarda en este navegador. Para pasarlo a otro dispositivo, copia el texto y pégalo allá en “Importar”.</p><textarea id="bk" rows="4" class="mono" aria-label="Respaldo del progreso" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button type="button" class="btn sm t" data-exp>${spr('floppy', 2)} Copiar respaldo</button><button type="button" class="btn sm w" data-imp>Importar lo pegado</button><button type="button" class="btn sm r" data-reset>Borrar progreso</button><span class="note" id="bkmsg"></span></div>`, 's6')}
   </div>`;
@@ -4132,7 +4136,7 @@ function glRelated(i) { // relacionados: los que menciona su definición y los q
 }
 let GL_QS = null;
 function glQuestions(i) { // preguntas del banco que usan el término
-  if (!GL_QS) { GL_QS = PLUS.glos.map(() => []); BANK.forEach(q => { glFind(q.q + ' ' + (q.o || []).join(' '), q.u, 12).forEach(k => GL_QS[k].push(q.id)); }); }
+  if (!GL_QS) { GL_QS = PLUS.glos.map(() => []); BANK.forEach(q => { const ks = glFind(q.q + ' ' + (q.o || []).join(' '), q.u, 12), k = q.k ? glIdx(q.k, q.u) : -1; if (k >= 0 && !ks.includes(k)) ks.unshift(k); ks.forEach(i => GL_QS[i].push(q.id)); }); }
   return GL_QS[i];
 }
 
@@ -4224,7 +4228,11 @@ function vLabHub(arg) {
 /* ---------- Iris tutora: qué repasar después de un error ---------- */
 const LAB_KW = [[/otsu|umbral|separabilidad/i, 'umbral'], [/ventana|hounsfield|windowcenter|dicom/i, 'ventana'], [/ecualiz|acumulad/i, 'ecualiza'], [/gamma|logar[ií]tm|negativo|por tramos|operaci[oó]n puntual/i, 'puntual'], [/muestreo|cuantiz|aliasing|bits/i, 'muestreo'], [/ruido|rayleigh|erlang|impulsiv|sal y pimienta/i, 'ruido'], [/convoluci[oó]n|m[aá]scara|kernel/i, 'conv'], [/mediana|gaussiano|laplacian|unsharp|high-boost|sobel/i, 'filtros'], [/difusi[oó]n|perona|calor/i, 'difusion'], [/fourier|frecuencia|espectro|butterworth|ringing/i, 'fourier'], [/hough|borde|gradiente/i, 'bordes'], [/k-means|fuzzy|c-means|centroide/i, 'cluster'], [/crecimiento|semilla/i, 'crecer'], [/dice|jaccard|sensibilidad|especificidad/i, 'metricas'], [/erosi[oó]n|dilataci[oó]n|apertura|cierre|morfol|top-hat/i, 'morfo'], [/interpol|af[ií]n|rotaci[oó]n|homog[eé]ne|cizalla/i, 'geom'], [/registro|informaci[oó]n mutua|ssd|ncc/i, 'registro'], [/neurona|relu|activaci[oó]n|perceptr|backprop|retropropag|descenso de gradiente/i, 'neurona'], [/convolucional|pooling|stride|campo receptivo|mapa de caracter/i, 'cnn'], [/embedding|coseno|triplete|contrastiv/i, 'embed'], [/glcm|radi[oó]mic|textura|discretiz|primer orden/i, 'radiomics']];
 function labFor(q) { const s = (q.q || '') + ' ' + (q.e || ''); const hit = LAB_KW.find(([re, id]) => re.test(s) && LABMAP[id] && LABMAP[id].u === q.u); return hit ? LABMAP[hit[1]] : labsOf(q.u)[0]; } // sólo laboratorios de la misma unidad
-const tutorTerms = q => glFind((q.q || '') + ' ' + (q.opts || []).map(o => o.txt).join(' ') + ' ' + (q.o || []).join(' ') + ' ' + (q.e || '') + ' ' + (q.m || ''), q.u, 6);
+const tutorTerms = q => {
+  const found = glFind((q.q || '') + ' ' + (q.opts || []).map(o => o.txt).join(' ') + ' ' + (q.o || []).join(' ') + ' ' + (q.e || '') + ' ' + (q.m || ''), q.u, 6);
+  const k = q.k ? glIdx(q.k, q.u) : -1;            // concepto declarado en la pregunta: va primero
+  return k >= 0 ? [k, ...found.filter(i => i !== k)].slice(0, 6) : found;
+};
 // al fallar: cuenta los conceptos de la pregunta (una vez por respuesta)
 function tutorCount(q) { if (!q || !q.u) return; S.tfail = S.tfail || {}; tutorTerms(q).forEach(i => { const k = PLUS.glos[i].t; S.tfail[k] = (S.tfail[k] || 0) + 1; }); save(); }
 window.tutorCount = tutorCount;
